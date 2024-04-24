@@ -1,0 +1,6 @@
+[ WARN ] Keyword 'Capture Page Screenshot' could not be run on failure: NoSuchWindowException: Message: no such window: target window already closed
+from unknown error: web view not found
+  (Session info: chrome=123.0.6312.122)
+
+[ ERROR ] No connection - is pabot called with --pabotlib option?
+pabot.PabotLib#_close: threw an exception: is --pabotlib flag used?

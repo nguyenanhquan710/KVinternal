@@ -1,9 +1,5 @@
-datasources:014a02afe52773f7d99e55f629124a5fd29c7845
-commandlineoptions:09bf8cb7c6aa4f1fb6d999897c289a27a5c93c4f
+datasources:09bd00716ed0d76becf94362b7c8a4215c108674
+commandlineoptions:016a7ff55f016a25acebf044de8c6554fb357598
 suitesfrom:no-suites-from-option
-file:12d2f6a4e1cb88f322481c05f8f24cc77126eafd
---suite Testsuites.Website.Dangky2
---suite Testsuites.Website.Dangky3
---suite Testsuites.Website.Dangky4
+file:03f89b4e31d216e44b102d65ab49933c037038dc
 --suite Testsuites.Website.Dangky mobile
---suite Testsuites.Website.Dangky mobile2

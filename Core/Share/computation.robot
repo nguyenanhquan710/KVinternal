@@ -16,7 +16,7 @@ Sendkey To Element
     [Arguments]    ${locator}    ${value}
     wait until element is visible    ${locator}    5s
     press keys    ${locator}    CTRL+a+BACKSPACE
-    input text    ${locator}    ${value}
+    SeleniumLibrary.Input Text    ${locator}    ${value}
 
 Multiplication
     [Arguments]    ${num1}    ${num2}
@@ -75,16 +75,16 @@ Sum values in list
     ${result_sum}    Sum    ${result_sum}    ${item}
     Return From Keyword    ${result_sum}
 
-Get text and convert to number
+SeleniumLibrary.Get Text and convert to number
     [Arguments]    ${location}
-    ${get_text}    Get text    ${location}
+    ${get_text}    SeleniumLibrary.Get Text    ${location}
     ${get_text}    Replace String    ${get_text}    ,    ${EMPTY}
     ${number}    Convert To Number    ${get_text}
     Return From Keyword    ${number}
 
 Convert price to number
     [Arguments]    ${locator}
-    ${price_number}    get text    ${locator}
+    ${price_number}    SeleniumLibrary.Get Text    ${locator}
     ${mystring}    remove string    ${price_number}    ,    đ    ${EMPTY}
     ${real_price}    convert to number    ${mystring}
     Return from keyword    ${real_price}
@@ -115,7 +115,7 @@ Multiplication and round
 
 Get Price
     [Arguments]    ${location}
-    ${get_text}    Get text    ${location}
+    ${get_text}    SeleniumLibrary.Get Text    ${location}
     ${get_text}    Replace String    ${get_text}    đ    ${EMPTY}
     ${get_text}    Replace String    ${get_text}    \n    ${EMPTY}
     ${get_text}    Replace String    ${get_text}    .    ${EMPTY}
