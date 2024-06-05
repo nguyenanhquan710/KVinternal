@@ -116,9 +116,11 @@ Multiplication and round
 Get Price
     [Arguments]    ${location}
     ${get_text}    SeleniumLibrary.Get Text    ${location}
+    ${get_text}    Replace String    ${get_text}    Tặng    ${EMPTY}
+    ${get_text}    Replace String    ${get_text}    ,    ${EMPTY}
     ${get_text}    Replace String    ${get_text}    đ    ${EMPTY}
-    ${get_text}    Replace String    ${get_text}    \n    ${EMPTY}
     ${get_text}    Replace String    ${get_text}    .    ${EMPTY}
+    ${get_text}    Replace String    ${get_text}    \n    ${EMPTY}
     Return From Keyword    ${get_text}
 
 Get value from data set
@@ -135,6 +137,7 @@ Get price from string
     ${get_text}    Replace String    ${get_text}    \n    ${EMPTY}
     ${get_text}    Replace String    ${get_text}    .    ${EMPTY}
     ${get_text}    Replace String    ${get_text}    ,    ${EMPTY}
+    ${get_text}    Replace String    ${get_text}    ${SPACE}    ${EMPTY}
     Return From Keyword    ${get_text}
 
 Random name

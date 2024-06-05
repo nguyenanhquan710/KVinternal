@@ -71,7 +71,7 @@ Lay thoi gian bat dau
 
 Lay thoi gian ket thuc
     ${time}    Get current date    result_format=datetime    exclude_millis=yes
-    ${time2}    Add time to date    ${time}    00:05:00    result_format=datetime    exclude_millis=yes
+    ${time2}    Add time to date    ${time}    03:00:00    result_format=datetime    exclude_millis=yes
     ${time3}    Convert date    ${time2}    result_format=%H:%M
     ${time4}    Convert date    ${time2}    result_format=%Y-%m-%d
     Return from keyword    ${time4}    ${time3}

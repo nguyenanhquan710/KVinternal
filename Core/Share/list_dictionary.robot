@@ -3,7 +3,7 @@ Library           SeleniumLibrary
 Library           Collections
 
 *** Keywords ***
-SeleniumLibrary.Get Text elements
+Get Text elements
     [Arguments]    ${xpath}
     @{locators}    Get web elements    ${xpath}
     ${result}=    Create list

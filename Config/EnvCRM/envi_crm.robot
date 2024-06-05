@@ -1,6 +1,7 @@
 *** Settings ***
 Library           SeleniumLibrary
 Library           Collections
+Resource          ../EnvCMA/envi_cma.robot
 
 *** Variables ***
 &{sale}           user=phi.lh    password=Golive123    fullname=Lê Hoàng Phi - TSSGN3
@@ -30,6 +31,7 @@ Fill env CRM
 Init test environment CRM
     [Arguments]    ${env}
     Fill env CRM    ${env}
+    Fill env CMA    ${env}
 
 Before test giao dien CRM
     open browser    ${CRM_URL}    Chrome
