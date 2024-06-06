@@ -18,14 +18,14 @@ Nhap thong tin dang ky
     Log    Ten khach la ${name}
     ${phone}    Random phone
     Log    SDT khach la ${phone}
-    Input text    ${txt_hoten}    ${name}
-    Input text    ${txt_sodienthoai}    ${phone}
+    SeleniumLibrary.Input Text    ${txt_hoten}    ${name}
+    SeleniumLibrary.Input Text    ${txt_sodienthoai}    ${phone}
     #select from list by value    ${ddl_quocgia}    Vietnam
     Click to element    ${ddl_quocgia}
     ${ddl_item_quocgia_dc}    Format String    ${ddl_item_quocgia}    ${quoc_gia}
     Click to element    ${ddl_item_quocgia_dc}
     Click to element    ${ddl_khuvuc}
-    Input text    ${ddl_khuvuc}    ${khu_vuc}
+    SeleniumLibrary.Input Text    ${ddl_khuvuc}    ${khu_vuc}
     ${ddl_item_khuvuc_dc}    Format String    ${ddl_item_khuvuc}    ${khu_vuc}
     Click to element    ${ddl_item_khuvuc_dc}
     Wait Until Element Is Enabled    ${btn_tieptuc}    3s
@@ -68,7 +68,7 @@ Xac minh co phai robot
 Capcha popup should be visible
     Wait until element is visible    ${popup_captcha}    3s
     ${get_captcha_code}    Get element attribute    ${value_captcha_code}    value
-    Input text    ${txt_captcha}    ${get_captcha_code}
+    SeleniumLibrary.Input Text    ${txt_captcha}    ${get_captcha_code}
     Click element    ${btn_xacnhancaptcha}
     OTP page is visible    823565
 
@@ -95,13 +95,13 @@ Nhap thong tin dang ky mobile
     Log    Ten khach la ${name}
     ${phone}    Random phone
     Log    SDT khach la ${phone}
-    Input text    ${txt_hoten}    ${name}
-    Input text    ${txt_sodienthoai}    ${phone}
+    SeleniumLibrary.Input Text    ${txt_hoten}    ${name}
+    SeleniumLibrary.Input Text    ${txt_sodienthoai}    ${phone}
     Click to element    ${ddl_quocgia}
     ${ddl_item_quocgia_dc}    Format String    ${ddl_item_quocgia}    ${quoc_gia}
     Click to element    ${ddl_item_quocgia_dc}
     Click to element    ${ddl_khuvuc}
-    Input text    ${ddl_khuvuc}    ${khu_vuc}
+    SeleniumLibrary.Input Text    ${ddl_khuvuc}    ${khu_vuc}
     ${ddl_item_khuvuc_dc}    Format String    ${ddl_item_khuvuc}    ${khu_vuc}
     Click to element    ${ddl_item_khuvuc_dc}
     Wait Until Element Is Enabled    ${btn_guimaxacthuc_mobile}    3s
@@ -121,7 +121,7 @@ Xac minh co phai robot mobile
 Capcha page should be visible mobile
     Wait until element is visible    ${lbl_xacminhrobot_mobile}    3s
     ${get_captcha_code}    Get element attribute    ${value_captcha_code}    value
-    Input text    ${txt_captcha_mobile}    ${get_captcha_code}
+    SeleniumLibrary.Input Text    ${txt_captcha_mobile}    ${get_captcha_code}
 
 OTP page is visible mobile
     Wait Until Element Is Visible    ${lbl_nhapmaxacthuc_mobile}

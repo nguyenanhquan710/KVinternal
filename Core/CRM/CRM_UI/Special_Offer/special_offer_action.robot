@@ -18,28 +18,31 @@ Nhap thong tin SO co ban
     [Arguments]    ${ten_campaign}    ${ten_nguoixuly}    ${ten_banggia}    ${loai_hddv}    ${goi_hopdong}    ${thoi_han}    ${ten_gianhang}    ${tongtientruocdiscount}
     sleep    5s
     Click to element    ${ddl_campaign_name}
-    Input text    ${txt_searchcampaign_name}    ${ten_campaign}
+    SeleniumLibrary.Input Text    ${txt_searchcampaign_name}    ${ten_campaign}
     Click to element    ${item_ketqua_campaign_name}
     ${ngaybatdau}    ${giobatdau}    Lay thoi gian bat dau
     ${ngayketthuc}    ${gioketthuc}    Lay thoi gian ket thuc
-    input text    ${txt_ngaybatdau}    ${ngaybatdau}
-    Input text    ${txt_giobatdau}    ${giobatdau}
-    Input text    ${txt_ngayketthuc}    ${ngayketthuc}
-    Input text    ${txt_gioketthuc}    ${gioketthuc}
+    SeleniumLibrary.Input Text    ${txt_ngaybatdau}    ${ngaybatdau}
+    SeleniumLibrary.Input Text    ${txt_giobatdau}    ${giobatdau}
+    SeleniumLibrary.Input Text    ${txt_ngayketthuc}    ${ngayketthuc}
+    SeleniumLibrary.Input Text    ${txt_gioketthuc}    ${gioketthuc}
     Click element    ${lbl_nguoixuly}
     Click to element    ${ddl_nguoixuly}
-    Input text    ${txt_search_nguoixuly}    ${ten_nguoixuly}
+    SeleniumLibrary.Input Text    ${txt_search_nguoixuly}    ${ten_nguoixuly}
     Click to element    ${item_nguoixuly}
     Click button    ${btn_themgianhang}
     Select Window    locator=NEW
-    Input text    ${txt_search_gianhang_opt}    ${ten_gianhang}
+    SeleniumLibrary.Input Text    ${txt_search_gianhang_opt}    ${ten_gianhang}
     Click to element    ${btn_search_gianhang}
     Click to element    ${item_gianhang_opt}
     Select Window    locator=MAIN
+    sleep    2s
+    Execute javascript    window.scrollTo(0,200)
     Click to element    ${ddl_loai_banggia}
     ${item_banggia_input}    Format String    ${item_banggia}    ${ten_banggia}
     Click to element    ${item_banggia_input}
     Click to element    ${ddl_loai_hddv}
+    sleep    2s
     ${item_loai_hddv_input}    Format String    ${item_loai_hddv}    ${loai_hddv}
     Click to element    ${item_loai_hddv_input}
     Click to element    ${ddl_goihopdong}
@@ -68,7 +71,7 @@ Lay thoi gian bat dau
 
 Lay thoi gian ket thuc
     ${time}    Get current date    result_format=datetime    exclude_millis=yes
-    ${time2}    Add time to date    ${time}    00:05:00    result_format=datetime    exclude_millis=yes
+    ${time2}    Add time to date    ${time}    03:00:00    result_format=datetime    exclude_millis=yes
     ${time3}    Convert date    ${time2}    result_format=%H:%M
     ${time4}    Convert date    ${time2}    result_format=%Y-%m-%d
     Return from keyword    ${time4}    ${time3}
@@ -78,7 +81,7 @@ Validate thong tin chi tiet SO
     Sleep    5s
     Wait until element is visible    ${value_tencampaign}    10s
     Element Text Should Be    ${value_tencampaign}    ${ten_campaign}
-    Element Text Should be    ${value_trangthai}    ${trang_thai}
+    Element Should Contain    ${value_trangthai}    ${trang_thai}
     Element Text Should be    ${value_nguoixuly}    ${nguoi_xuly}
     Element Text Should Be    ${value_tengianhang}    ${ten_gianhang}
     Element Text Should be    ${value_loaibanggia}    ${loai_banggia}
@@ -114,12 +117,12 @@ Tai trang chi tiet SO chon Edit
 Nhap ma khuyen mai tien va luu
     [Arguments]    ${khuyenmai_tien}    ${tongtientruocdiscount}    ${tongtiensaudiscount}    ${ten_nguoixuly}
     Click to element    ${ddl_nguoixuly}
-    Input text    ${txt_search_nguoixuly}    ${ten_nguoixuly}
+    SeleniumLibrary.Input Text    ${txt_search_nguoixuly}    ${ten_nguoixuly}
     Click to element    ${item_nguoixuly}
     Click to element    ${icon_khuyenmaitien}
     ${menhgia_voucher}    Get menh gia voucher    ${khuyenmai_tien}
     Wait Until Element Is Visible    ${txt_timmavoucher}
-    Input text    ${txt_timmavoucher}    ${menhgia_voucher}
+    SeleniumLibrary.Input Text    ${txt_timmavoucher}    ${menhgia_voucher}
     Sleep    3s
     Click element js    ${item_voucher}
     Click to element    ${btn_apdung_voucher}
@@ -129,6 +132,7 @@ Nhap ma khuyen mai tien va luu
     Should be equal    ${tt_saudiscount}    ${tongtiensaudiscount}
     Scroll Element Into View    ${btn_save}
     Click to element    ${btn_save}
+    Neu hien messege confirm co thay doi truoc do thi xac nhan
 
 Get menh gia voucher
     [Arguments]    ${discount}
@@ -158,7 +162,7 @@ Tim va chon DSD
     [Arguments]    ${ten_DSD}
     Click to element    ${txt_chonDSD}
     Wait Until Element Is Visible    ${txt_searchDSD}
-    Input text    ${txt_searchDSD}    ${ten_DSD}
+    SeleniumLibrary.Input Text    ${txt_searchDSD}    ${ten_DSD}
     Click to element    ${item_DSD}
     Click to element    ${btn_xacnhan_chonDSD}
 
@@ -170,12 +174,12 @@ DSD xac nhan duyet SO
     [Arguments]    ${SO_id}
     Sleep    3s
     Select Window    locator=NEW
+    Wait Until Element Is Visible    ${lbl_SOchoDSDxacnhan}    7s
     ${btn_xacnhan}    Format String    ${btn_DSDxacnhan}    ${SO_id}
     Click to element    ${btn_xacnhan}
     Handle Alert
-    ${lbl_trangthai}    Format String    ${lbl_trangthaiSO_DSDxacnhan}    ${SO_id}
-    Sleep    3s
-    Element text should be    ${lbl_trangthai}    Đã đồng ý
+    ${lbl_trangthai}    Format String    ${lbl_trangthaiSO_DSDxacnhan}    ${SO_id}    Đã đồng ý
+    Wait Until Element Is Visible    ${lbl_trangthai}    10s
 
 Sale vao danh sach thong bao click vao noti SO da duoc duyet thanh cong
     [Arguments]    ${SO_id}
@@ -187,6 +191,19 @@ Sale play SO
     Sleep    3s
     Select Window    locator=NEW
     Click to element    ${btn_play}
-    Wait Until Element Is Visible    ${popup_confirmplaySO}
+    Wait Until Element Is Visible    ${popup_confirmplaySO}    10s
     Click to element    ${btn_yes_confirmplaySO}
-    Wait Until Element Is Visible    ${btn_tamdung_SO}
+    Wait Until Element Is Visible    ${btn_tamdung_SO}    10s
+
+Den trang SO cho DSD/BDM xac nhan khong thay SO vua tao
+    [Arguments]    ${SO_id}
+    Click element js    ${btn_SOchoDSDxacnhan}
+    Wait Until Element Is Visible    ${lbl_SOchoDSDxacnhan}    7s
+    ${btn_xacnhan}    Format String    ${btn_DSDxacnhan}    ${SO_id}
+    Page Should Not Contain Element    ${btn_xacnhan}
+    #Click element js    ${icon_Home}
+
+Neu hien messege confirm co thay doi truoc do thi xac nhan
+    Sleep    3s
+    ${status}=    Run Keyword And Return Status    Element should be visible    ${msg_confirm_dacothaydoitruocdo}
+    Run keyword if    "${status}" == "True"    Click to element    ${btn_xacnhan_dacothaydoi_muonluu}

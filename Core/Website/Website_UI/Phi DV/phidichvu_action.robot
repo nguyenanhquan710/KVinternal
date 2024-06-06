@@ -18,15 +18,15 @@ Click vao menu item phi dich vu
     sleep    3s
 
 Price title ${category_name} la "${value}"
-    Wait until element is visible    ${lbl_pricetitle_category}
-    ${price_title}    Get text    ${lbl_pricetitle_category}
+    Wait until element is visible    ${lbl_pricetitle_category}    10s
+    ${price_title}    SeleniumLibrary.Get Text    ${lbl_pricetitle_category}
     should be equal    ${price_title}    ${value}
     log    ${value}
 
 Validate mo ta chi tiet goi ho tro
     [Arguments]    ${value}
     Wait until element is visible    ${lbl_desc_detail_goihotro}    3s
-    ${text_list}    Get text elements    ${lbl_desc_detail_goihotro}
+    ${text_list}    Get Text elements    ${lbl_desc_detail_goihotro}
     Should be equal    ${text_list}    ${value}
 
 Validate gia goi ho tro
@@ -40,13 +40,13 @@ Validate danh sach tinh nang goi ho tro
     Execute javascript    window.scrollTo(0,1500)
     Wait until element is visible    ${lbl_desc_detail_goihotro}    3s
     sleep    3s
-    ${package_title_list}    Get text elements    ${package_title_goihotro}
+    ${package_title_list}    Get Text elements    ${package_title_goihotro}
     ${data_package_feature_list}    Lay danh sach tinh nang goi from data set    ${data_feature_set}
     Should be equal    ${package_title_list}    ${data_package_feature_list}
     ${result}=    Create list
     FOR    ${package_title_list}    IN    @{package_title_list}
         ${package_feature_list}=    Format String    ${package_feature_goihotro}    ${package_title_list}
-        ${package_feature}    Get text elements    ${package_feature_list}
+        ${package_feature}    Get Text elements    ${package_feature_list}
         Append to list    ${result}    ${package_feature}
         ${data_feature}    Lay chi tiet tinh nang goi from data set    ${data_feature_set}    ${package_title_list}
         Should be equal    ${data_feature}    ${package_feature}
