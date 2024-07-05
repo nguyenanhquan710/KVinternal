@@ -70,3 +70,14 @@ Lay danh sach tinh nang goi from data set
     log to console    ${extracted_values_dict}
     ${keys}    Get dictionary keys    ${extracted_values_dict}    sort_keys=False
     Return from keyword    ${keys}
+
+Validate gia goi chuyen nghiep
+    [Arguments]    ${package_price}
+    ${get_price}    Get Price    ${lbl_package_price_goicn}
+    Should be equal    ${get_price}    ${package_price}
+
+Validate mo ta chi tiet goi chuyen nghiep
+    [Arguments]    ${value}
+    Wait until element is visible    ${lbl_desc_detail_goihotro}    3s
+    ${text_list}    Get Text elements    ${lbl_desc_detail_goicn}
+    Should be equal    ${text_list}    ${value}
