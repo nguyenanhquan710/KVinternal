@@ -14,10 +14,10 @@ Resource          ../../Core/Website/Website_UI/Phi DV/phidichvu_action.robot
 Resource          ../../Core/Website/Website_UI/Phi DV/phidichvu_data.robot
 Resource          ../../Core/Website/Website_UI/Phi DV/phidichvu_page.robot
 
-*** Test Cases ***    category_name            goihotro_des_detail                        package_price    goihotro_package_price
+*** Test Cases ***    category_name            goihotro_des_detail                        package_price    goihotro_package_des                               goicn_package_price    goicn_des_detail
 Thoi trang            [Tags]                   golive
                       [Template]               Validate trang phi dich vu
-                      Thời trang               ${des_detail_goihotro_thoitrang}           200000           ${des_feature_detail_goihotro_thoitrang}
+                      Thời trang               ${des_detail_goihotro_thoitrang}           200000           ${des_feature_detail_goihotro_thoitrang}           270000                 ${des_detail_goicn_thoitrang}
 
 Dien thoai & Dien may
                       [Tags]                   golive
@@ -26,10 +26,14 @@ Dien thoai & Dien may
 
 *** Keywords ***
 Validate trang phi dich vu
-    [Arguments]    ${category_name}    ${desc_detail_goihotro}    ${package_price_goihotro}    ${desc_feature_goihotro}
+    [Arguments]    ${category_name}    ${desc_detail_goihotro}    ${package_price_goihotro}    ${desc_feature_goihotro}    ${package_price_goicn}    ${desc_detail_goicn}
     Click vao menu item phi dich vu
     Click vào ngành hàng    ${category_name}
     Price title ${category_name} la "Bảng phí dịch vụ ngành ${category_name}"
     Validate gia goi ho tro    ${package_price_goihotro}
     Validate mo ta chi tiet goi ho tro    ${desc_detail_goihotro}
+    Validate gia goi chuyen nghiep    ${package_price_goicn}
+    Validate mo ta chi tiet goi chuyen nghiep    ${desc_detail_goicn}
+    # Validate gia goi cao cap
+    # Validate mo ta chi tiet goi cao cap
     Validate danh sach tinh nang goi ho tro    ${desc_feature_goihotro}
