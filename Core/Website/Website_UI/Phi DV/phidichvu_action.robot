@@ -4,11 +4,13 @@ Library           StringFormat
 Library           JSONLibrary
 Resource          ../../../Share/computation.robot
 Resource          ../../../Share/list_dictionary.robot
+Resource    ../../../Share/sikuli.robot
 
 *** Keywords ***
 Click vào ngành hàng
     [Arguments]    ${category_name}
     ${box_nganhhang}    Format string    ${box_category}    ${category_name}
+    ${box_nganhhang}    String. Format string    ${box_category}    ${category_name}
     Mouse over    ${box_nganhhang}
     Click to element    ${box_nganhhang}
 
@@ -46,6 +48,7 @@ Validate danh sach tinh nang goi ho tro
     ${result}=    Create list
     FOR    ${package_title_list}    IN    @{package_title_list}
         ${package_feature_list}=    Format String    ${package_feature_goihotro}    ${package_title_list}
+        ${package_feature_list}=    String.Format String   ${package_feature_goihotro}    ${package_title_list}
         ${package_feature}    Get Text elements    ${package_feature_list}
         Append to list    ${result}    ${package_feature}
         ${data_feature}    Lay chi tiet tinh nang goi from data set    ${data_feature_set}    ${package_title_list}
@@ -54,7 +57,6 @@ Validate danh sach tinh nang goi ho tro
 
 Lay chi tiet tinh nang goi from data set
     [Arguments]    ${data}    ${feature}
-    ${json_path}    Format String    $.'{0}'    ${feature}
     ${content}    Get value from data set    ${data}    ${json_path}
     Return from keyword    ${content}
 
@@ -76,8 +78,20 @@ Validate gia goi chuyen nghiep
     ${get_price}    Get Price    ${lbl_package_price_goicn}
     Should be equal    ${get_price}    ${package_price}
 
-Validate mo ta chi tiet goi chuyen nghiep
     [Arguments]    ${value}
     Wait until element is visible    ${lbl_desc_detail_goihotro}    3s
     ${text_list}    Get Text elements    ${lbl_desc_detail_goicn}
     Should be equal    ${text_list}    ${value}
+
+Validate gia goi cao cap
+    [Arguments]    ${package_price}
+    ${get_price}    Get Price    ${lbl_package_price_goicaocap}
+    Should be equal    ${get_price}    ${package_price}
+
+Validate mo ta chi tiet goi cao cap
+    [Arguments]     ${value}
+    Wait until element is visible    ${lbl_desc_detail_goicaocap}
+    ${text_list}     Get Text elements    ${lbl_desc_detail_goicaocap}
+    Should be equal     ${text_list}     ${value}
+
+    
