@@ -7,7 +7,6 @@ Resource          ../../../Share/computation.robot
 
 *** Keywords ***
 Vao trang thong tin gian hang kma
-    ${url}    StringFormat.Format String    ${CMA_URL}#/KmaManagement#home    test04032024
     Go to    ${url}
     sleep    5s
 

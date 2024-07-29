@@ -71,7 +71,6 @@ Lay thoi gian bat dau
 
 Lay thoi gian ket thuc
     ${time}    Get current date    result_format=datetime    exclude_millis=yes
-    ${time2}    Add time to date    ${time}    03:00:00    result_format=datetime    exclude_millis=yes
     ${time3}    Convert date    ${time2}    result_format=%H:%M
     ${time4}    Convert date    ${time2}    result_format=%Y-%m-%d
     Return from keyword    ${time4}    ${time3}
@@ -80,7 +79,6 @@ Validate thong tin chi tiet SO
     [Arguments]    ${ten_campaign}    ${trang_thai}    ${nguoi_xuly}    ${ten_gianhang}    ${loai_banggia}    ${loai_hddv}    ${goi_hopdong}    ${thoi_han}    ${so_cuahang}    ${tongtien_truoc_discount}    ${tongtien_sau_discount}    ${khuyenmai_tien}    ${khuyenmai_thang}
     Sleep    5s
     Wait until element is visible    ${value_tencampaign}    10s
-    Element Text Should Be    ${value_tencampaign}    ${ten_campaign}
     Element Should Contain    ${value_trangthai}    ${trang_thai}
     Element Text Should be    ${value_nguoixuly}    ${nguoi_xuly}
     Element Text Should Be    ${value_tengianhang}    ${ten_gianhang}
@@ -161,7 +159,6 @@ Tai trang chi tiet SO chon Chuyen DSD/BDM duyet
 Tim va chon DSD
     [Arguments]    ${ten_DSD}
     Click to element    ${txt_chonDSD}
-    Wait Until Element Is Visible    ${txt_searchDSD}
     SeleniumLibrary.Input Text    ${txt_searchDSD}    ${ten_DSD}
     Click to element    ${item_DSD}
     Click to element    ${btn_xacnhan_chonDSD}

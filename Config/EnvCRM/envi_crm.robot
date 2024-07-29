@@ -14,9 +14,6 @@ Fill env CRM
     Log    ${env}
     ${DICT_CRM_URL}    Create Dictionary    staging=https://kvcrm-staging.kvpos.com/    live=https://kvcrm.kiotviet.vn/    dev=https://kvcrm.kvpos.com/
     ${DICT_CRM_API_URL}    Create Dictionary    staging=https://kvweb-api-stg.kvip.fun    live= https://kvweb-api.kiotapi.com    dev=https://kvweb-api-dev.kvip.fun
-    ${DICT_CRM_USER_SALE}    Create Dictionary    staging=${sale}    live=1    dev=2
-    ${DICT_CRM_USER_SM}    Create Dictionary    staging=${sm}    live=1    dev=2
-    ${DICT_CRM_USER_DSD}    Create Dictionary    staging=${dsd}    live=1    dev=2
     ${CRM_URL}    Get From Dictionary    ${DICT_CRM_URL}    ${env}
     ${CRM_API_URL}    Get From Dictionary    ${DICT_CRM_API_URL}    ${env}
     ${CRM_USER_SALE}    Get From Dictionary    ${DICT_CRM_USER_SALE}    ${env}

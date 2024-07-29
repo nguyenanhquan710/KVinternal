@@ -9,7 +9,6 @@ Resource          ../../Core/CMA/CMA_API/api_acess_cma.robot
 Fill env CMA
     [Arguments]    ${env}
     Log    ${env}
-    ${DICT_CMA_URL}    Create Dictionary    staging=https://{0}.kvpos.com:8443/man/    live=https://www.kiotviet.vn/    dev=https://kvweb-dev.kvip.fun/
     ${DICT_CMA_URL}    Create Dictionary    staging=https://{0}.kvpos.com/man/    live=https://www.kiotviet.vn/    dev=https://kvweb-dev.kvip.fun/
     ${DICT_CMA_API_URL}    Create Dictionary    staging=https://api-man.kvpos.com:8443    live= https://kvweb-api.kiotapi.com    dev=https://kvweb-api-dev.kvip.fun
     ${DICT_KMA_API_URL}    Create Dictionary    staging=https://portal-kma-dev.kvip.fun    live=0    dev=0
