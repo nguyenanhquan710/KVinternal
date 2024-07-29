@@ -51,6 +51,7 @@ ${btn_apdung_voucher}    //*[@class='btn btn-success btn-apply-popup-select-vouc
 ${btn_ChuyenDSD/BDMduyet}    //*[@id='SpecialOffer_detailView_basicAction_Chuyển_DSD/BDM_duyệt']    # button Chuyen DSD/BDM duyet trang chi tiet SO
 ${txt_chonDSD}    //*[@id='s2id_approve_id']//span    # textbox chon DSD/BDM truc tiep
 ${lbl_chonDSD}    //*[contains(text(),'Chọn DSD/BDM quản lý trực tiếp')]    # label chon dsd/bdm quan ly truc tiep cua popup chon dsd/bdm
+${txt_searchDSD}    //*[@class='select2-search']//input    # textbox search DSD/BDM
 ${item_DSD}       //*[@class='select2-match']    # item ket qua tim kiem DSD
 ${btn_xacnhan_chonDSD}    //*[@value='Xác nhận']    # button xac nhan chon DSD duyet
 ${btn_DSDxacnhan}    //*[contains(@data-recordurl,'{0}')]//*[@value='Xác nhận']    # button DSD xac nhan duyet SO

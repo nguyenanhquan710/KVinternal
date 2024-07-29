@@ -7,6 +7,9 @@ Resource          ../EnvCMA/envi_cma.robot
 &{sale}           user=phi.lh    password=Golive123    fullname=Lê Hoàng Phi - TSSGN3
 &{sm}             user=huong.lt2    password=Golive123    fullname=Lê Thị Hường - SM TSSGN3
 &{dsd}            user=hong.lta1    password=Golive123    fullname=Lê Thị Ánh Hồng - DSD
+&{sale_live}      user=kms_kvcrm_test_02@kiotviet.com    password=Kiotviet@369    fullname=Test Opss - Internal
+&{sm_live}        user=kms_kvcrm_test_04@kiotviet.com    password=Kiotviet@1234    fullname=Internal test SM -01
+&{dsd_live}       user=kms_kvcrm_test_03@kiotviet.com    password=Kiotviet@123    fullname=1030 - test HTKT
 
 *** Keywords ***
 Fill env CRM
@@ -14,6 +17,9 @@ Fill env CRM
     Log    ${env}
     ${DICT_CRM_URL}    Create Dictionary    staging=https://kvcrm-staging.kvpos.com/    live=https://kvcrm.kiotviet.vn/    dev=https://kvcrm.kvpos.com/
     ${DICT_CRM_API_URL}    Create Dictionary    staging=https://kvweb-api-stg.kvip.fun    live= https://kvweb-api.kiotapi.com    dev=https://kvweb-api-dev.kvip.fun
+    ${DICT_CRM_USER_SALE}    Create Dictionary    staging=${sale}    live=${sale_live}    dev=2
+    ${DICT_CRM_USER_SM}    Create Dictionary    staging=${sm}    live=${sm_live}    dev=2
+    ${DICT_CRM_USER_DSD}    Create Dictionary    staging=${dsd}    live=${dsd_live}    dev=2
     ${CRM_URL}    Get From Dictionary    ${DICT_CRM_URL}    ${env}
     ${CRM_API_URL}    Get From Dictionary    ${DICT_CRM_API_URL}    ${env}
     ${CRM_USER_SALE}    Get From Dictionary    ${DICT_CRM_USER_SALE}    ${env}
