@@ -3,14 +3,13 @@ Library           SeleniumLibrary
 Resource          dangnhap_page.robot
 Resource          ../../../Share/computation.robot
 Resource          ../../../Share/sikuli.robot
+Library           Process
 
 *** Keywords ***
 Dang nhap thanh cong
-    [Arguments]    ${username}    ${password}
-    SeleniumLibrary.Input Text    ${txt_username}    ${username}
-    SeleniumLibrary.Input Text    ${txt_password}    ${password}
-    Click button    ${btn_submit}
-    Page Should Contain Element    ${title_homepage}    5s
+    [Arguments]    ${username}    ${password}    ${role}
+    Run keyword if    '${env}'=='live'    Dang nhap live    ${username}    ${password}    ${role}
+    ...    ELSE    Dang nhap    ${username}    ${password}
     Neu hien popup contact sap thu hoi thi dong lai
     Wait until alert is visible and click button allow    ${alert_chrome}    ${btn_allow}
     Sleep    3s
@@ -25,3 +24,66 @@ Lay thong tin user
     ${password}    Get from dictionary    ${user}    password
     ${fullname}    Get from dictionary    ${user}    fullname
     Return from keyword    ${username}    ${password}    ${fullname}
+
+Dang nhap live
+    [Arguments]    ${googleuser}    ${passphrase}    ${role}
+    SeleniumLibrary.Select Frame    ${iframe_login_google}
+    Click to element    ${btn_login_google}
+    SeleniumLibrary.Select window    New
+    SeleniumLibrary.wait until element is visible    ${txt_email_login_google}    5s
+    SeleniumLibrary.input text    ${txt_email_login_google}    ${googleuser}
+    Click to element    ${btn_next_login_google}
+    Wait until element is visible    ${txt_password_login_google}
+    SeleniumLibrary.Input text    ${txt_password_login_google}    ${passphrase}
+    Click to element    ${btn_next_login_google}
+    Sleep    5s
+    SeleniumLibrary.Execute javascript    window.scrollTo(0,500)
+    ${status}=    Run Keyword And Return Status    Element should be visible    ${txt_verify_code}    10s
+    ${status2}=    Run Keyword And Return Status    Element should be visible    ${lbl_get_verify_code}    10s
+    ${status3}=    Run Keyword And Return Status    Element should be visible    ${lt_try_another_way}    10s
+    Run keyword if    "${status}" == "True"    Dien verify code va dang nhap    ${googleuser}    ${passphrase}    ${role}
+    ...    ELSE IF    "${status3}"=="True"    Try another way va dang nhap    ${googleuser}    ${passphrase}    ${role}
+    ...    ELSE IF    "${status2}"=="True"    Chon dien verify code va dang nhap    ${googleuser}    ${passphrase}    ${role}
+    SeleniumLibrary.Select window    Main
+    Sleep    5s
+
+Dang nhap
+    [Arguments]    ${username}    ${password}
+    SeleniumLibrary.Input Text    ${txt_username}    ${username}
+    SeleniumLibrary.Input Text    ${txt_password}    ${password}
+    Click button    ${btn_submit}
+    Page Should Contain Element    ${title_homepage}    5s
+
+Dien verify code va dang nhap
+    [Arguments]    ${googleuser}    ${passphrase}    ${role}
+    ${result}=    Run Process    echo ${passphrase} | authenticator --data Auth\\${role} generate --refresh once    shell=TRUE
+    ${match}    Get Regexp Matches    ${result.stdout}    ${googleuser}: ([\\d]{6})    1
+    ${ver_code}    Set variable    ${match}[0]
+    SeleniumLibrary.Input text    ${txt_verify_code}    ${ver_code}
+    Click to element    ${btn_next_login_google}
+    sleep    5s
+
+Try another way va dang nhap
+    [Arguments]    ${googleuser}    ${passphrase}    ${role}
+    Scroll element into view    ${lt_try_another_way}
+    #sleep    5s
+    Click to element    ${lt_try_another_way}
+    #sleep    5s
+    Click to element    ${lbl_get_verify_code}
+    Wait until element is visible    ${txt_verify_code}    10s
+    ${result}=    Run Process    echo ${passphrase} | authenticator --data Auth\\${role} generate --refresh once    shell=TRUE
+    ${match}    Get Regexp Matches    ${result.stdout}    ${googleuser}: ([\\d]{6})    1
+    ${ver_code}    Set variable    ${match}[0]
+    SeleniumLibrary.Input text    ${txt_verify_code}    ${ver_code}
+    Click to element    ${btn_next_login_google}
+    sleep    5s
+
+Chon dien verify code va dang nhap
+    [Arguments]    ${googleuser}    ${passphrase}    ${role}
+    Click to element    ${lbl_get_verify_code}
+    ${result}=    Run Process    echo ${passphrase} | authenticator --data Auth\\${role} generate --refresh once    shell=TRUE
+    ${match}    Get Regexp Matches    ${result.stdout}    ${googleuser}: ([\\d]{6})    1
+    ${ver_code}    Set variable    ${match}[0]
+    SeleniumLibrary.Input text    ${txt_verify_code}    ${ver_code}
+    Click to element    ${btn_next_login_google}
+    sleep    5s
