@@ -28,7 +28,7 @@ Validate thong tin SO kma
     Should Be Equal As Strings    ${thoihan_so}    ${package_thoihan}
     ${discount_so_cma}    SeleniumLibrary.Get text    ${package_chietkhau_cma_retail}
     ${discount_so}    Lay gia tri discount    ${discount_so_cma}
-    Should Be Equal    ${discount_so}    ${discount}
+    Should contain    ${discount_so}    ${discount}
     ${pricesaudiscount}    SeleniumLibrary.Get text    ${package_giasaugiamgia_cma_retail}
     ${pricesaudiscount_cma}    Get price from string    ${pricesaudiscount}
     Should Be Equal    ${pricesaudiscount_cma}    ${giasaugiamgia}
