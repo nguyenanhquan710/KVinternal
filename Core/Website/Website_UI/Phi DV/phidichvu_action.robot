@@ -49,6 +49,7 @@ Validate danh sach tinh nang goi ho tro
     FOR    ${package_title_list}    IN    @{package_title_list}
         ${package_feature_list}=    Format String    ${package_feature_goihotro}    ${package_title_list}
         ${package_feature_list}=    String.Format String   ${package_feature_goihotro}    ${package_title_list}
+    ${package_feature_list}=    String.Format String   ${package_feature_goihotro}    ${package_title_list}
         ${package_feature}    Get Text elements    ${package_feature_list}
         Append to list    ${result}    ${package_feature}
         ${data_feature}    Lay chi tiet tinh nang goi from data set    ${data_feature_set}    ${package_title_list}
@@ -57,6 +58,7 @@ Validate danh sach tinh nang goi ho tro
 
 Lay chi tiet tinh nang goi from data set
     [Arguments]    ${data}    ${feature}
+    ${json_path}    String. Format String    $.'{0}'    ${feature}
     ${content}    Get value from data set    ${data}    ${json_path}
     Return from keyword    ${content}
 
@@ -78,6 +80,7 @@ Validate gia goi chuyen nghiep
     ${get_price}    Get Price    ${lbl_package_price_goicn}
     Should be equal    ${get_price}    ${package_price}
 
+Validate mo ta chi tiet goi chuyen nghiep 
     [Arguments]    ${value}
     Wait until element is visible    ${lbl_desc_detail_goihotro}    3s
     ${text_list}    Get Text elements    ${lbl_desc_detail_goicn}
@@ -94,4 +97,24 @@ Validate mo ta chi tiet goi cao cap
     ${text_list}     Get Text elements    ${lbl_desc_detail_goicaocap}
     Should be equal     ${text_list}     ${value}
 
-    
+Validate tinh nang chi tiet goi chuyen nghiep cao cap   
+    [Arguments]    ${data_feature_set}
+    sleep    3s
+    Execute javascript    window.scrollTo(0,1500)
+    Wait until element is visible    ${lbl_desc_detail_goicaocap}    3s
+    sleep    3s
+    ${package_title_list}    Get Text elements    ${package_title _goicaocap}
+    ${data_package_feature_list}    Lay danh sach tinh nang goi from data set    ${data_feature_set}
+    Should be equal    ${package_title_list}    ${data_package_feature_list}
+    ${result}=    Create list
+    FOR    ${package_title_list}    IN    @{package_title_list}
+    ${package_feature_list}=    String.Format String   ${package_feature_caocap}     ${package_title_list}
+        log    ${package_feature_list}
+        ${package_feature}    Get Text elements    ${package_feature_list}
+        log    ${package_feature}
+        Append to list    ${result}    ${package_feature}
+        ${data_feature}    Lay chi tiet tinh nang goi from data set    ${data_feature_set}    ${package_title_list}
+        log      ${data_feature}
+        log    ${package_feature}
+        Should be equal    ${data_feature}    ${package_feature}
+    END
