@@ -15,7 +15,6 @@ Resource          ../../Core/Website/Website_UI/Phi DV/phidichvu_action.robot
 Resource          ../../Core/Website/Website_UI/Phi DV/phidichvu_data.robot
 Resource          ../../Core/Website/Website_UI/Phi DV/phidichvu_page.robot
 
-*** Test Cases ***    category_name            goihotro_des_detail                        package_price    goihotro_package_des                               goicn_package_price    goicn_des_detail
 *** Test Cases ***    category_name            goihotro_des_detail                        package_price    goihotro_package_des                               goicn_package_price    goicn_des_detail                    goicaocap_package_price    goicaocap_des_detail
 *** Test Cases ***    category_name            goihotro_des_detail                        package_price    goihotro_package_des                               goicn_package_price    goicn_des_detail                    goicaocap_package_price    goicaocap_des_detail     goicaocap_feture_detail
 Thoi trang            [Tags]                   golive
