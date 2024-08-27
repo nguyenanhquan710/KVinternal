@@ -9,7 +9,6 @@ Resource    ../../../Share/sikuli.robot
 *** Keywords ***
 Click vào ngành hàng
     [Arguments]    ${category_name}
-    ${box_nganhhang}    Format string    ${box_category}    ${category_name}
     ${box_nganhhang}    String. Format string    ${box_category}    ${category_name}
     Mouse over    ${box_nganhhang}
     Click to element    ${box_nganhhang}
@@ -47,8 +46,6 @@ Validate danh sach tinh nang goi ho tro
     Should be equal    ${package_title_list}    ${data_package_feature_list}
     ${result}=    Create list
     FOR    ${package_title_list}    IN    @{package_title_list}
-        ${package_feature_list}=    Format String    ${package_feature_goihotro}    ${package_title_list}
-        ${package_feature_list}=    String.Format String   ${package_feature_goihotro}    ${package_title_list}
     ${package_feature_list}=    String.Format String   ${package_feature_goihotro}    ${package_title_list}
         ${package_feature}    Get Text elements    ${package_feature_list}
         Append to list    ${result}    ${package_feature}
