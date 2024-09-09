@@ -20,7 +20,6 @@ TaoSO                 [Template]                        Tao SO co ban tai khoan 
                       Internal test                     Bảng giá chung                  Bán          Gói hỗ trợ    12          testautokhongsua    1             200000            0                  2400000                   2200000
 
 Get verf code         [Template]                        Get verify code
-                      kms_kvcrm_test_04@kiotviet.com    Kiotviet@1234                   SM
 
 *** Keywords ***
 Tao SO co ban tai khoan sale
