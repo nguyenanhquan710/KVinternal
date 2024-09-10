@@ -5,3 +5,4 @@ ${package_thoihan_cma_retail}    //*[@class='package-sale-txt d-flex flex-column
 ${package_chietkhau_cma_retail}    //*[@class='package-sale-parcel-name']    # chiet khau cua goi o cma retail
 ${package_giasaugiamgia_cma_retail}    //*[@class='package-sale-price-new']    # gia sau giam gia cua goi hop dong o cma retail
 ${package_giatruocgiamgia_cma_retail}    //*[@class='package-sale-price-old']    # gia truoc giam gia cua goi hop dong o cma retail
+${package_name_current_cma_retail}    //*[contains(@class,'package-introduce-name text-uppercase bg-introduce-name')]    # package name hien tai cua gian hang retail
