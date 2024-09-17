@@ -13,6 +13,5 @@ dang nhap cma retail
     SeleniumLibrary.Input Text    ${txt_username_cma_retail}    ${username}
     SeleniumLibrary.Input Text    ${txt_password_cma_retail}    ${password}
     Click button    ${btn_quanly_cma_retail}
-    sleep    10s
     Wait until element is visible    ${title_tongquan_cma_retail}    10s
     Wait until alert is visible and click button allow    ${alert_chrome}    ${btn_allow}

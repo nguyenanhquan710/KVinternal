@@ -7,7 +7,6 @@ Resource          ../../../Share/computation.robot
 Resource          ../Dang_nhap_CMA/dangnhapcma_action.robot
 
 *** Keywords ***
-Vao trang thong tin gian hang kma
     [Arguments]    ${retailer_code}
     ${url}    StringFormat.Format String    ${CMA_URL}#/KmaManagement#home    ${retailer_code}
     Go to    ${url}
@@ -53,12 +52,9 @@ Lay gia tri discount
     ${get_text}    Replace String    ${get_text}    ${SPACE}    ${EMPTY}
     Return from keyword    ${get_text}
 
-Validate ten goi tren KMA
     [Arguments]    ${retailer_code}    ${user}    ${password}    ${packagename}
     Dang nhap cma retail    ${retailer_code}    ${user}    ${password}
-    Vao trang thong tin gian hang kma    ${retailer_code}
     Wait until element is visible    ${iframe_kma}    20s
     Select Frame    ${iframe_kma}
-    Wait until element is visible    ${package_name_current_cma_retail}    30s
     ${package_name}    SeleniumLibrary.Get text    ${package_name_current_cma_retail}
     Should Be Equal As Strings    ${package_name}    ${packagename}
