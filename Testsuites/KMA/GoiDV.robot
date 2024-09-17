@@ -52,7 +52,6 @@ Mua moi goi DV cao cap
     Fill env CMA    ${env}
     Init test CMA environment    ${retailer_code}
     ${retailer_id}    Get RetailerID    ${retailer_code}
-    ${order_id}    ${ref_id}    Post create new usecase goi ho tro    ${retailer_id}
     Kiem tra goi dang la dung thu    ${retailer_id}
     ${order_id}    ${ref_id}    Post create new usecase goi cao cap    ${retailer_id}    1
     ${kf_request_id}    ${bank_transfer_content}    post continue payment    ${order_id}

@@ -40,5 +40,4 @@ Reset goi ve dung thu tren qlkv
     Dang nhap vao QLKV
     Vao chi tiet retailer    ${retailer_id}
     Cap nhat goi ve dung thu
-    Close Browser
     #Close Browser
