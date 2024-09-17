@@ -3,10 +3,12 @@ Library           SeleniumLibrary
 Resource          QLKV_page.robot
 Resource          ../../../Share/computation.robot
 Resource          ../../../CRM/CRM_UI/Dang_nhap_CRM/dangnhap_page.robot
+Resource          ../../../Share/javascript.robot
 
 *** Keywords ***
 Dang nhap vao QLKV
     Open browser    ${QLKV_URL}    Chrome
+    Maximize Browser Window
     Wait until element is visible    ${txt_username_qlkv}    10s
     SeleniumLibrary.Input text    ${txt_username_qlkv}    admin@kiotviet.com
     SeleniumLibrary.Input text    ${txt_password_qlkv}    123456
@@ -23,7 +25,10 @@ Cap nhat goi ve dung thu
     Click to element    ${ddl_contract_goidungthu}
     ${expire_time}    Lay thoi gian expire
     SeleniumLibrary.Input text    ${dtp_expires_on_qlkv}    ${expire_time}
+    Click to element    //span[contains(text(),'Expires on')]
+    Scroll element into view    ${btn_update_qlkv}
     Click to element    ${btn_update_qlkv}
+    Sleep    5s
 
 Lay thoi gian expire
     ${time}    Get current date    result_format=datetime    exclude_millis=yes
