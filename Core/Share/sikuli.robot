@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SikuliLibrary
+# Library           SikuliLibrary
 Library           SeleniumLibrary
 
 *** Keywords ***

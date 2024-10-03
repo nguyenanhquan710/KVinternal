@@ -1,1 +1,1 @@
-pabot --processes 5 -T -d Out --variable env:dev --i login Testsuites
+pabot --processes 5 -T -d Out --variable env:live --i doanhthu Testsuites
