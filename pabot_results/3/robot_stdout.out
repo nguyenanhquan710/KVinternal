@@ -1,0 +1,43 @@
+==============================================================================
+Login CRM                                                                     
+==============================================================================
+Login CRM.User05                                                              
+==============================================================================
+Dang nhap vao kvcrm                                                   | FAIL |
+TimeoutException: Message: timeout: Timed out receiving message from renderer: 300.000
+  (Session info: chrome=129.0.6668.90)
+Stacktrace:
+	GetHandleVerifier [0x00007FF63F96B645+29573]
+	(No symbol) [0x00007FF63F8E0470]
+	(No symbol) [0x00007FF63F79B6EA]
+	(No symbol) [0x00007FF63F7841E7]
+	(No symbol) [0x00007FF63F783EEA]
+	(No symbol) [0x00007FF63F781D65]
+	(No symbol) [0x00007FF63F7825BF]
+	(No symbol) [0x00007FF63F7910CE]
+	(No symbol) [0x00007FF63F7A9B8D]
+	(No symbol) [0x00007FF63F7AF71A]
+	(No symbol) [0x00007FF63F782D24]
+	(No symbol) [0x00007FF63F7A9972]
+	(No symbol) [0x00007FF63F83859E]
+	(No symbol) [0x00007FF63F8170A3]
+	(No symbol) [0x00007FF63F7E12DF]
+	(No symbol) [0x00007FF63F7E2441]
+	GetHandleVerifier [0x00007FF63FC9C58D+3375821]
+	GetHandleVerifier [0x00007FF63FCE7987+3684039]
+	GetHandleVerifier [0x00007FF63FCDCDAB+3640043]
+	GetHandleVerifier [0x00007FF63FA2B7C6+816390]
+	(No symbol) [0x00007FF63F8EB77F]
+	(No symbol) [0x00007FF63F8E75A4]
+	(No symbol) [0x00007FF63F8E7740]
+	(No symbol) [0x00007FF63F8D659F]
+	BaseThreadInitThunk [0x00007FFDC9C87374+20]
+	RtlUserThreadStart [0x00007FFDCBC5CC91+33]
+------------------------------------------------------------------------------
+Login CRM.User05                                                      | FAIL |
+1 test, 0 passed, 1 failed
+==============================================================================
+Login CRM                                                             | FAIL |
+1 test, 0 passed, 1 failed
+==============================================================================
+Output:  C:\Users\may.lt\Documents\AutoCode\internal-automation\pabot_results\3\output.xml

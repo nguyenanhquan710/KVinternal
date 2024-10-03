@@ -1,5 +1,8 @@
-datasources:09bd00716ed0d76becf94362b7c8a4215c108674
-commandlineoptions:016a7ff55f016a25acebf044de8c6554fb357598
+datasources:11aab3052afae7fd622e127bcd454703331dcbef
+commandlineoptions:93da88d50cf0c6696b7deb7bebdd56c432db2104
 suitesfrom:no-suites-from-option
-file:03f89b4e31d216e44b102d65ab49933c037038dc
---suite Testsuites.Website.Dangky mobile
+file:b0c317c7a3276d2e42e174af765c5b7167902d31
+--suite Login CRM.User02
+--suite Login CRM.User03
+--suite Login CRM.User04
+--suite Login CRM.User05
