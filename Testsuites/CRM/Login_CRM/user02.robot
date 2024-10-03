@@ -1,13 +1,14 @@
 *** Settings ***
-Suite Setup    Init test environment CRM    ${env}
-Test setup    Before test giao dien CRM
-Library    SeleniumLibrary    #Test Teardown    After test giao dien CRM
-Resource    ${EXECDIR}/Config/EnvCRM/envi_crm.robot
-Resource    ${EXECDIR}/Core/CRM/CRM_UI/Dang_nhap_CRM/dangnhap_action.robot
-Resource    ${EXECDIR}/Core/CRM/CRM_UI/Dang_nhap_CRM/dangnhap_page.robot
-Resource    ${EXECDIR}/Core/CRM/CRM_UI/Dang_nhap_CRM/dangnhap_action2.robot
-Library     RequestsLibrary
-Library     Process
+Suite Setup       Init test environment CRM    ${env}
+Test Setup        Before test giao dien CRM
+Library           SeleniumLibrary    #Test Teardown    After test giao dien CRM
+Library           RequestsLibrary
+Library           Process
+Resource          ../../../Core/CRM/CRM_UI/Dang_nhap_CRM/dangnhap_action2.robot
+Resource          ../../../Core/CRM/CRM_UI/Dang_nhap_CRM/dangnhap_action.robot
+Resource          ../../../Core/CRM/CRM_UI/Dang_nhap_CRM/dangnhap_page.robot
+Resource          ../../../Config/EnvCRM/envi_crm.robot
+
 *** Test Cases ***
 Dang nhap vao kvcrm
     [Documentation]    đăng nhập live với email, pass của email, passphrase của authen và đường dẫn vào thư mục authen
