@@ -5,15 +5,7 @@ Library    Process
 Library    OperatingSystem
 Library    String
 Resource    ${EXECDIR}/Core/CRM/CRM_UI/Dang_nhap_CRM/dangnhap_action.robot
-#Library    ExtendedSelenium2Library
-#Library    Builtln
-*** Variables ***
-${module_lead}    //ul[@id="largeNav"]//a[@id="menubar_item_Leads"]
-${add_lead}    //button[@id="Leads_listView_basicAction_LBL_ADD_RECORD"]
-${module_contact}    //ul[@id="largeNav"]//a[@id="menubar_item_Contacts"]
-${bo_loc}    //span[text()="Contact 6 tháng gần nhất "]
-${module_opt}    //ul[@id="largeNav"]//a[@id="menubar_item_Potentials"]
-${bo_loc_opt}    //span[text()="Opportunities 6 tháng gần nhất "]
+Resource    ${EXECDIR}/Core/CRM/CRM_UI/Asign_KVCRN/Asign_variable.robot
 **** Keywords ***
 Click module lead
     [Arguments]    ${j}
