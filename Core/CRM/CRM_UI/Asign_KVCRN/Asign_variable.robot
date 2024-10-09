@@ -1,0 +1,26 @@
+*** Variables ***
+${click_loc}    //div[@id="s2id_customFilter"]
+${Loc_lead}    //li[@class="select2-results-dept-1 select2-result select2-result-selectable filterOptionId_14865"]
+${ds_lead}    //table[@class="table table-bordered listViewEntriesTable"]
+${check_box}    //*[@id="listViewEntriesMainCheckBox"]
+${action}    //button[@class="btn dropdown-toggle"]/*[text()="Actions"]
+${edit_lead}    //li[@id="Leads_listView_massAction_LBL_EDIT"]
+${thong_tin_khac}    //ul[@class="nav nav-tabs massEditTabs"]//*[text()="Thông tin khác"]
+${ng_xl}    //div[@class="select2-container select2 assigned_user_id"]
+${search_ngxl}    //div[@class="select2-drop select2-with-searchbox select2-drop-active"]//child::input
+${chon_ngxl}    //ul[@class="select2-result-sub"]/child::li[1]
+${save}    //button[@class="btn btn-success"]
+${module_lead}    //ul[@id="largeNav"]//a[@id="menubar_item_Leads"]
+${add_lead}    //button[@id="Leads_listView_basicAction_LBL_ADD_RECORD"]
+${tontai_recode}    //table[@class="emptyRecordsDiv"]
+#Keyword contact
+${module_contact}    //ul[@id="largeNav"]//a[@id="menubar_item_Contacts"]
+${bo_loc}    //span[text()="Contact 6 tháng gần nhất "]
+${loc_contact}    //li[@class="select2-results-dept-1 select2-result select2-result-selectable filterOptionId_4912"]
+${edit_contact}    //li[@id="Contacts_listView_massAction_LBL_EDIT"]
+#keyword opt
+${module_opt}    //ul[@id="largeNav"]//a[@id="menubar_item_Potentials"]
+${bo_loc_opt}    //span[text()="Opportunities 6 tháng gần nhất "]
+${loc_opt}    //li[@class="select2-results-dept-1 select2-result select2-result-selectable filterOptionId_4735"]
+${edit_opt}    //li[@id="Potentials_listView_massAction_LBL_EDIT"]
+${thong_tin_CSKH}    //strong[text()="Thông tin CSKH"]
