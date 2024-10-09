@@ -1,6 +1,6 @@
 *** Settings ***
-Library    SeleniumLibrary
-Resource    Asign_variable.robot
+Library           SeleniumLibrary
+Resource          Asign_variable.robot
 
 *** Keywords ***
 Thuc hien assign
@@ -17,8 +17,8 @@ Thuc hien assign
         Click element    ${tab}
         Click element    ${ng_xl}
         # Sleep    3s
-        wait until element is visible     ${search_ngxl}
-        input Text    ${search_ngxl}    ${assing_to}
+        wait until element is visible    ${search_ngxl}
+        SeleniumLibrary.input Text    ${search_ngxl}    ${assing_to}
         wait until element is visible    ${chon_ngxl}
         Click element    ${chon_ngxl}
         click button    ${save}

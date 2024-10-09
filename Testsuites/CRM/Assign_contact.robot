@@ -1,12 +1,12 @@
 *** Settings ***
-Suite setup    Init test environment CRM    ${env}
-Test setup     Before test giao dien CRM
+Suite Setup       Init test environment CRM    ${env}
 Suite Teardown    After test giao dien CRM
-Library    SeleniumLibrary
-Resource    ${EXECDIR}/Config/EnvCRM/envi_crm.robot
-Resource    ${EXECDIR}/Core/CRM/CRM_UI/Asign_KVCRN/Asign_variable.robot
-Resource    ${EXECDIR}/Core/CRM/CRM_UI/Asign_KVCRN/Assign_key.robot
-Resource    ${EXECDIR}/Core/CRM/CRM_UI/Dang_nhap_CRM/dangnhap_action.robot
+Test Setup        Before test giao dien CRM
+Library           SeleniumLibrary
+Resource          ../../Core/CRM/CRM_UI/Asign_KVCRN/Asign_variable.robot
+Resource          ../../Config/EnvCRM/envi_crm.robot
+Resource          ../../Core/CRM/CRM_UI/Asign_KVCRN/Assign_key.robot
+Resource          ../../Core/CRM/CRM_UI/Dang_nhap_CRM/dangnhap_action.robot
 
 *** Test Cases ***
 Assign contact
