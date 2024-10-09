@@ -20,7 +20,7 @@ TaoSO                 [Template]                        Tao SO co ban tai khoan 
                       Internal test                     Bảng giá chung                  Bán          Gói hỗ trợ    12          testautokhongsua    1             200000            0                  2400000                   2200000
 
 Get verf code         [Template]                        Get verify code
-                      kms_kvcrm_test_02@kiotviet.com    Kiotviet@369                    Sale
+                      kms_kvcrm_test_02@kiotviet.com    Kiotviet@125!                   Sale
 
 *** Keywords ***
 Tao SO co ban tai khoan sale
@@ -28,10 +28,10 @@ Tao SO co ban tai khoan sale
     open browser    ${CRM_URL}    Chrome    alias=salebrowser
     Maximize Browser Window
     sleep    2s
-    ${username_sale}    ${password_sale}    ${fullname_sale}    Lay thong tin user    ${CRM_USER_SALE}
-    ${username_sm}    ${password_sm}    ${fullname_sm}    Lay thong tin user    ${CRM_USER_SM}
-    ${username_dsd}    ${password_dsd}    ${fullname_dsd}    Lay thong tin user    ${CRM_USER_DSD}
-    Dang nhap thanh cong    ${username_sale}    ${password_sale}    Sale
+    ${username_sale}    ${password_sale}    ${passphrase_sale}    ${fullname_sale}    Lay thong tin user    ${CRM_USER_SALE}
+    ${username_sm}    ${password_sm}    ${passphrase_sm}    ${fullname_sm}    Lay thong tin user    ${CRM_USER_SM}
+    ${username_dsd}    ${password_dsd}    ${passphrase_dsd}    ${fullname_dsd}    Lay thong tin user    ${CRM_USER_DSD}
+    Dang nhap thanh cong    ${username_sale}    ${password_sale}    ${passphrase_sale}    Sale
     Den trang danh sach SO
     Bam tao moi SO
     Nhap thong tin SO co ban    ${ten_campaign}    ${fullname_sm}    ${ten_banggia}    ${loai_hddv}    ${goi_hopdong}    ${thoi_han}    ${ten_gianhang}    ${tongtientruocdiscount}
@@ -40,11 +40,11 @@ Tao SO co ban tai khoan sale
     open browser    ${CRM_URL}    Chrome    alias=dsdbrowser
     Maximize Browser Window
     sleep    2s
-    Dang nhap thanh cong    ${username_dsd}    ${password_dsd}    DSD
+    Dang nhap thanh cong    ${username_dsd}    ${password_dsd}    ${passphrase_dsd}    DSD
     Den trang danh sach SO
     Den trang SO cho DSD/BDM xac nhan khong thay SO vua tao    ${SO_ID}
     Before test giao dien CRM
-    Dang nhap thanh cong    ${username_sm}    ${password_sm}    SM
+    Dang nhap thanh cong    ${username_sm}    ${password_sm}    ${passphrase_sm}    SM
     Vao danh sach noti click vao noti cua SO    ${SO_ID}
     Tai trang chi tiet SO chon Edit
     Nhap ma khuyen mai tien va luu    ${khuyenmai_tien}    ${tongtientruocdiscount}    ${tongtiensaudiscount}    ${fullname_sale}

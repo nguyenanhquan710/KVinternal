@@ -1,6 +1,6 @@
 *** Settings ***
-# Library           SikuliLibrary
 Library           SeleniumLibrary
+Library           SikuliLibrary
 
 *** Keywords ***
 Wait until alert is visible and click button allow

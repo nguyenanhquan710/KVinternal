@@ -7,8 +7,8 @@ Library           Process
 
 *** Keywords ***
 Dang nhap thanh cong
-    [Arguments]    ${username}    ${password}    ${role}
-    Run keyword if    '${env}'=='live'    Dang nhap live    ${username}    ${password}    ${role}
+    [Arguments]    ${username}    ${password}    ${passphrase}    ${role}
+    Run keyword if    '${env}'=='live'    Dang nhap live    ${username}    ${password}    ${passphrase}    ${role}
     ...    ELSE    Dang nhap    ${username}    ${password}
     Neu hien popup contact sap thu hoi thi dong lai
     Wait until alert is visible and click button allow    ${alert_chrome}    ${btn_allow}
@@ -23,7 +23,8 @@ Lay thong tin user
     ${username}    Get from dictionary    ${user}    user
     ${password}    Get from dictionary    ${user}    password
     ${fullname}    Get from dictionary    ${user}    fullname
-    Return from keyword    ${username}    ${password}    ${fullname}
+    ${passphrase}    Get from dictionary    ${user}    passphrase
+    Return from keyword    ${username}    ${password}    ${passphrase}    ${fullname}
 
 Dang nhap live
     [Arguments]    ${googleuser}    ${googlepass}    ${passphrase}    ${role}
@@ -59,7 +60,7 @@ Dien verify code va dang nhap
     [Arguments]    ${googleuser}    ${passphrase}    ${role}
     ${result}=    Run Process    echo ${passphrase} | authenticator --data Auth\\${role} generate --refresh once    shell=TRUE
     log    ${result.stdout}
-    ${match}    Get Regexp Matches    ${result.stdout}    ${googleuser}: ([\\d]{6})   1
+    ${match}    Get Regexp Matches    ${result.stdout}    ${googleuser}: ([\\d]{6})    1
     Log    ${match}[0]
     ${ver_code}    Set variable    ${match}[0]
     SeleniumLibrary.Input text    ${txt_verify_code}    ${ver_code}
