@@ -7,7 +7,7 @@ Library           JSONLibrary
 *** Keywords ***
 Get bearer token cma from api
     [Arguments]    ${retailer_code}
-    ${credential}=    Create Dictionary    UserName=admin    Password=Golive123
+    ${credential}=    Create Dictionary    UserName=admin    Password=Kiotviet123456
     ${headers1}=    Create Dictionary    Content-Type=application/json    Retailer=${retailer_code}
     Create Session    ali    ${CMA_API_URL}    headers=${headers1}    verify=True
     ${resp}=    Post Request    ali    /auth/salelogin    data=${credential}

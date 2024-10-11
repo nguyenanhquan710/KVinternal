@@ -99,3 +99,45 @@ Get retailer package info
     Log    ${resp.json()}
     ${package_name}    Get Value From Json    ${resp.json()}    $..active_package_name
     Return from keyword    ${package_name}[0]
+
+Post create renew usecase goi chuyen nghiep
+    [Arguments]    ${retailer_id}    ${year}
+    ${credential}=    Set variable    {"retailer_id":${retailer_id},"year_count":${year},"package_id":2,"is_receive_contract":false}
+    ${headers1}=    Create Dictionary    Content-Type=application/json    authorization=${bearertoken}
+    Create Session    ali    ${KMA_API_URL}    headers=${headers1}    verify=True
+    ${resp}=    Post Request    ali    /v1/orders/createRenewUsecase    data=${credential}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    Log    ${resp.json()}
+    ${ref_id}    Get Value From Json    ${resp.json()}    $..ref_id
+    Log    ${ref_id}
+    ${order_id}    Get Value From Json    ${resp.json()}    $..id
+    Log    ${ref_id}
+    Return from keyword    ${order_id}[0]    ${ref_id}[0]
+
+Post create renew usecase goi ho tro
+    [Arguments]    ${retailer_id}    ${year}
+    ${credential}=    Set variable    {"retailer_id":${retailer_id},"year_count":${year},"package_id":1,"is_receive_contract":false}
+    ${headers1}=    Create Dictionary    Content-Type=application/json    authorization=${bearertoken}
+    Create Session    ali    ${KMA_API_URL}    headers=${headers1}    verify=True
+    ${resp}=    Post Request    ali    /v1/orders/createRenewUsecase    data=${credential}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    Log    ${resp.json()}
+    ${ref_id}    Get Value From Json    ${resp.json()}    $..ref_id
+    Log    ${ref_id}
+    ${order_id}    Get Value From Json    ${resp.json()}    $..id
+    Log    ${ref_id}
+    Return from keyword    ${order_id}[0]    ${ref_id}[0]
+
+Post create renew usecase goi cao cap
+    [Arguments]    ${retailer_id}    ${year}
+    ${credential}=    Set variable    {"retailer_id":${retailer_id},"year_count":${year},"package_id":3,"is_receive_contract":false}
+    ${headers1}=    Create Dictionary    Content-Type=application/json    authorization=${bearertoken}
+    Create Session    ali    ${KMA_API_URL}    headers=${headers1}    verify=True
+    ${resp}=    Post Request    ali    /v1/orders/createRenewUsecase    data=${credential}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    Log    ${resp.json()}
+    ${ref_id}    Get Value From Json    ${resp.json()}    $..ref_id
+    Log    ${ref_id}
+    ${order_id}    Get Value From Json    ${resp.json()}    $..id
+    Log    ${ref_id}
+    Return from keyword    ${order_id}[0]    ${ref_id}[0]

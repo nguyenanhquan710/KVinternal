@@ -13,7 +13,7 @@ Fill env CMA
     ${DICT_CMA_API_URL}    Create Dictionary    staging=https://api-man.kvpos.com/api    live= https://kvweb-api.kiotapi.com    dev=https://api-man.kvpos.com:8443/api
     ${DICT_KMA_API_URL2}    Create Dictionary    staging=https://open-kma-stg.kvip.fun    live=0    dev=https://open-kma-dev.kvip.fun
     ${DICT_KMA_API_URL}    Create Dictionary    staging=https://portal-kma-stg.kvip.fun    live=0    dev=https://portal-kma-dev.kvip.fun
-    ${DICT_QLKV_URL}    Create Dictionary    staging=https://qlkv.kvpos.com:8443/    live=0    dev=https://qlkv.kvpos.com:8443/
+    ${DICT_QLKV_URL}    Create Dictionary    staging=https://qlkv.kvpos.com/    live=0    dev=https://qlkv.kvpos.com:8443/
     ${CMA_URL}    Get From Dictionary    ${DICT_CMA_URL}    ${env}
     ${CMA_API_URL}    Get From Dictionary    ${DICT_CMA_API_URL}    ${env}
     ${KMA_API_URL}    Get From Dictionary    ${DICT_KMA_API_URL}    ${env}
