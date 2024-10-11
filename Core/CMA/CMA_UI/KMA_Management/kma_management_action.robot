@@ -57,7 +57,7 @@ Lay gia tri discount
     Return from keyword    ${get_text}
 
 Validate thong tin tren KMA
-    [Arguments]    ${retailer_code}    ${user}    ${password}    ${packagename}
+    [Arguments]    ${retailer_code}    ${user}    ${password}    ${packagename}    ${year_mua}
     Dang nhap cma retail    ${retailer_code}    ${user}    ${password}
     Vao trang goi dich vu kma    ${retailer_code}
     Wait until element is visible    ${iframe_kma}    20s
@@ -65,7 +65,7 @@ Validate thong tin tren KMA
     Wait until element is visible    ${package_name_current_cma_retail}    50s
     ${package_name}    SeleniumLibrary.Get text    ${package_name_current_cma_retail}
     Should Be Equal As Strings    ${package_name}    ${packagename}
-    ${expire_date}    Lay expire date
+    ${expire_date}    Tinh expire date dang ky goi    ${year_mua}
     ${expire_on}    SeleniumLibrary.Get text    ${lbl_expire_on}
     should be equal as strings    ${expire_on}    ${expire_date}
     Unselect Frame
@@ -91,12 +91,6 @@ Validate thong tin gian hang
     ${expiredate}    SeleniumLibrary.Get text    ${lbl_ngayhethan_ttgh_cma}
     Should be equal as strings    ${expiredate}    ${expire_date}
 
-Lay expire date
-    ${time}    Get current date    result_format=datetime    exclude_millis=yes
-    ${time2}    Add Time To Date    ${time}    364 days
-    ${time_get}    Convert date    ${time2}    result_format=%d/%m/%Y
-    Return from keyword    ${time_get}
-
 Neu hien thi popup sap het han thi dong lai
     ${status}=    Run Keyword And Return Status    Element should be visible    ${popup_gh_saphethan_cma}
     Run Keyword If    "${status}" == "True"    Dong popup gian hang sap het han
@@ -112,4 +106,153 @@ Kiem tra goi dang la dung thu
         sleep    3s
         Exit For Loop If    '${package_name}'=='Gói dùng thử'
     END
-    Run keyword if    '${package_name}'!='Gói dùng thử'    Reset goi ve dung thu tren qlkv    ${retailer_id}
+    Run keyword if    '${package_name}'!='Gói dùng thử'    Reset goi ve dung thu tren qlkv va cho    ${retailer_id}
+
+Kiem tra goi dang la chuyen nghiep
+    [Arguments]    ${retailer_id}
+    FOR    ${time}    IN RANGE    5
+        ${package_name}    Get retailer package info    ${retailer_id}
+        sleep    3s
+        Exit For Loop If    '${package_name}'=='Gói chuyên nghiệp'
+    END
+    Run keyword if    '${package_name}'!='Gói chuyên nghiệp'    Reset goi ve chuyen nghiep tren qlkv va cho    ${retailer_id}
+
+Validate thong tin sau khi gia han goi cn cao cap tren kma
+    [Arguments]    ${retailer_code}    ${user}    ${password}    ${packagename}    ${year_mua}    ${month_km}
+    Dang nhap cma retail    ${retailer_code}    ${user}    ${password}
+    Vao trang goi dich vu kma    ${retailer_code}
+    Wait until element is visible    ${iframe_kma}    20s
+    Select Frame    ${iframe_kma}
+    Wait until element is visible    ${package_name_current_cma_retail}    50s
+    ${package_name}    SeleniumLibrary.Get text    ${package_name_current_cma_retail}
+    Should Be Equal As Strings    ${package_name}    ${packagename}
+    ${expire_date}    Tinh expire date gia han goi cn cao cap    ${year_mua}    ${month_km}
+    ${expire_on}    SeleniumLibrary.Get text    ${lbl_expire_on}
+    should be equal as strings    ${expire_on}    ${expire_date}
+    Unselect Frame
+    Neu hien thi popup sap het han thi dong lai
+    Select Frame    ${iframe_kma}
+    Validate thong tin gian hang    ${retailer_code}    ${packagename}    ${expire_date}
+
+Kiem tra goi dang la ho tro
+    [Arguments]    ${retailer_id}
+    FOR    ${time}    IN RANGE    5
+        ${package_name}    Get retailer package info    ${retailer_id}
+        sleep    3s
+        Exit For Loop If    '${package_name}'=='Gói hỗ trợ'
+    END
+    Run keyword if    '${package_name}'!='Gói chuyên nghiệp'    Reset goi ve ho tro tren qlkv va cho    ${retailer_id}
+
+Kiem tra goi dang la cao cap
+    [Arguments]    ${retailer_id}
+    FOR    ${time}    IN RANGE    5
+        ${package_name}    Get retailer package info    ${retailer_id}
+        sleep    3s
+        Exit For Loop If    '${package_name}'=='Gói cao cấp'
+    END
+    Run keyword if    '${package_name}'!='Gói cao cấp'    Reset goi ve cao cap tren qlkv va cho    ${retailer_id}
+
+Lay expire date gia han goi cao cap 1 nam
+    ${time}    Get current date    result_format=datetime    exclude_millis=yes
+    ${time2}    Add Time To Date    ${time}    365 days
+    FOR    ${i}    IN RANGE    0    2
+        ${Year_previous}=    Convert Date    ${time2}    result_format=%Y
+        ${Month_previous}=    Convert Date    ${time2}    result_format=%m
+        ${Year_next}    Sum    ${Year_previous}    1
+        ${Year}=    Set Variable If    ${Month_previous}<12    ${Year_previous}    ${Year_next}
+        ${get_year}=    Convert to integer    ${Year}
+        ${Month_next}    Sum    ${Month_previous}    1
+        ${Month}=    Set Variable If    ${Month_previous}!=12    ${Month_next}    1
+        ${get_month}    Convert to integer    ${Month}
+        ${tupleContainingEndDate}=    Evaluate    calendar.monthrange(${get_year}, ${get_month})[1]
+        ${Start Date}=    Add Time To Date    ${time2}    ${tupleContainingEndDate} days
+        ${time_get}    Convert date    ${Start Date}    result_format=datetime
+        Set global variable    ${time2}    ${time_get}
+    END
+    ${time_result}    Convert date    ${time_get}    result_format=%d/%m/%Y
+    Return from keyword    ${time_result}
+
+Validate thong tin sau khi gia han goi tren kma
+    [Arguments]    ${retailer_code}    ${user}    ${password}    ${packagename}    ${year_mua}
+    Dang nhap cma retail    ${retailer_code}    ${user}    ${password}
+    Vao trang goi dich vu kma    ${retailer_code}
+    Wait until element is visible    ${iframe_kma}    20s
+    Select Frame    ${iframe_kma}
+    Wait until element is visible    ${package_name_current_cma_retail}    50s
+    ${package_name}    SeleniumLibrary.Get text    ${package_name_current_cma_retail}
+    Should Be Equal As Strings    ${package_name}    ${packagename}
+    ${expire_date}    Tinh expire date gia han goi    ${year_mua}
+    ${expire_on}    SeleniumLibrary.Get text    ${lbl_expire_on}
+    should be equal as strings    ${expire_on}    ${expire_date}
+    Unselect Frame
+    Neu hien thi popup sap het han thi dong lai
+    Select Frame    ${iframe_kma}
+    Validate thong tin gian hang    ${retailer_code}    ${packagename}    ${expire_date}
+
+Lay tong so thang mua
+    [Arguments]    ${year}    ${month_km}
+    ${num1}    Convert To Number    ${year}
+    ${num2}    Convert To Number    ${month_km}
+    ${result_ns}    Create Dictionary    x=${num1}    y=${num2}
+    ${result}    Evaluate    x*12+y    namespace=${result_ns}
+    Return From Keyword    ${result}
+
+Tinh expire date gia han goi cn cao cap
+    [Arguments]    ${year_mua}    ${month_km}
+    ${time}    Get current date    result_format=datetime    exclude_millis=yes
+    ${Year_bd}=    Convert Date    ${time}    result_format=%Y
+    ${day}    Convert Date    ${time}    result_format=%d
+    ${get_day}    Convert to integer    ${day}
+    ${Year_previous}    Sum    ${Year_bd}    ${year_mua}
+    ${Year_next}    Sum    ${Year_previous}    1
+    FOR    ${i}    IN RANGE    0    ${month_km}
+        ${Month_previous}=    Convert Date    ${time}    result_format=%m
+        ${get_month_previous}    Convert to integer    ${Month_previous}
+        ${Year}=    Set Variable If    ${get_month_previous}<12    ${Year_previous}    ${Year_next}
+        ${get_year}=    Convert to integer    ${Year}
+        ${Month_next}    Sum    ${Month_previous}    1
+        ${get_month_next}    Convert to integer    ${Month_next}
+        ${Month}=    Set Variable If    ${get_month_previous}!=12    ${get_month_next}    1
+        ${get_month}=    Evaluate    '${Month}'.zfill(2)
+        ${get_day}=    Evaluate    '${day}'.zfill(2)
+        ${time2}    Set variable    ${get_year}-${get_month}-${get_day} 00:00
+        ${time2}    Convert date    ${time2}    result_format=datetime
+        ${year_get}    Convert date    ${time2}    result_format=%Y
+        ${time}    Set variable    ${time2}
+        ${Year_previous}    Set variable    ${year_get}
+        ${Year_next}    Sum    ${Year_previous}    1
+    END
+    ${time_result}    Convert date    ${time2}    result_format=%d/%m/%Y
+    Return from keyword    ${time_result}
+
+Tinh expire date gia han goi
+    [Arguments]    ${year_mua}
+    ${time}    Get current date    result_format=datetime    exclude_millis=yes
+    ${Year_bd}=    Convert Date    ${time}    result_format=%Y
+    ${day}    Convert Date    ${time}    result_format=%d
+    ${get_day}    Convert to integer    ${day}
+    ${Year}    Sum    ${Year_bd}    ${year_mua}
+    ${Month}=    Convert Date    ${time}    result_format=%m
+    ${get_month}=    Evaluate    '${Month}'.zfill(2)
+    ${get_day}=    Evaluate    '${day}'.zfill(2)
+    ${get_year}=    Convert to integer    ${Year}
+    ${time2}    Set variable    ${get_year}-${get_month}-${day} 00:00
+    ${time2}    Convert date    ${time2}    result_format=%d/%m/%Y
+    Return from keyword    ${time2}
+
+Tinh expire date dang ky goi
+    [Arguments]    ${year_mua}
+    ${time}    Get current date    result_format=datetime    exclude_millis=yes
+    ${Year_bd}=    Convert Date    ${time}    result_format=%Y
+    ${day}    Convert Date    ${time}    result_format=%d
+    ${get_day}    Convert to integer    ${day}
+    ${Year}    Sum    ${Year_bd}    ${year_mua}
+    ${Month}=    Convert Date    ${time}    result_format=%m
+    ${get_month}=    Evaluate    '${Month}'.zfill(2)
+    ${get_day}=    Evaluate    '${day}'.zfill(2)
+    ${get_year}=    Convert to integer    ${Year}
+    ${time2}    Set variable    ${get_year}-${get_month}-${day} 00:00
+    ${time2}    Convert date    ${time2}
+    ${time3}    Subtract Time From Date    ${time2}    1 day    result_format=%d/%m/%Y
+    Return from keyword    ${time3}
+    [Teardown]
