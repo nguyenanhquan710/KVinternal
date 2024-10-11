@@ -19,9 +19,12 @@ Vao chi tiet retailer
     ${url}    Set variable    ${QLKV_URL}/#/retailers/${retailer_id}
     Go to    ${url}
 
-Cap nhat goi ve dung thu
+Cap nhat goi ve
+    [Arguments]    ${package_name}
+    Sleep    2s
     Click to element    ${ddl_contracttype}
-    ${ddl_contract_goidungthu}    Format String    ${ddl_item_contracttype}    Gói dùng thử
+    Sleep    2s
+    ${ddl_contract_goidungthu}    Format String    ${ddl_item_contracttype}    ${package_name}
     Click to element    ${ddl_contract_goidungthu}
     ${expire_time}    Lay thoi gian expire
     SeleniumLibrary.Input text    ${dtp_expires_on_qlkv}    ${expire_time}
@@ -39,5 +42,46 @@ Reset goi ve dung thu tren qlkv
     [Arguments]    ${retailer_id}
     Dang nhap vao QLKV
     Vao chi tiet retailer    ${retailer_id}
-    Cap nhat goi ve dung thu
-    #Close Browser
+    Cap nhat goi ve    Gói dùng thử
+    Close Browser
+
+Reset goi ve dung thu tren qlkv va cho
+    [Arguments]    ${retailer_id}
+    Reset goi ve dung thu tren qlkv    ${retailer_id}
+    Sleep    15s
+
+Reset goi ve chuyen nghiep tren qlkv
+    [Arguments]    ${retailer_id}
+    Dang nhap vao QLKV
+    Vao chi tiet retailer    ${retailer_id}
+    Cap nhat goi ve    Gói nâng cao
+
+Reset goi ve chuyen nghiep tren qlkv va cho
+    [Arguments]    ${retailer_id}
+    Reset goi ve chuyen nghiep tren qlkv    ${retailer_id}
+    Sleep    15s
+    Close browser
+
+Reset goi ve ho tro tren qlkv
+    [Arguments]    ${retailer_id}
+    Dang nhap vao QLKV
+    Vao chi tiet retailer    ${retailer_id}
+    Cap nhat goi ve    Gói cơ bản
+
+Reset goi ve ho tro tren qlkv va cho
+    [Arguments]    ${retailer_id}
+    Reset goi ve ho tro tren qlkv    ${retailer_id}
+    Sleep    15s
+    Close Browser
+
+Reset goi ve cao cap tren qlkv
+    [Arguments]    ${retailer_id}
+    Dang nhap vao QLKV
+    Vao chi tiet retailer    ${retailer_id}
+    Cap nhat goi ve    Gói cao cấp
+
+Reset goi ve cao cap tren qlkv va cho
+    [Arguments]    ${retailer_id}
+    Reset goi ve cao cap tren qlkv    ${retailer_id}
+    Sleep    15s
+    Close Browser
