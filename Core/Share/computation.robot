@@ -9,8 +9,8 @@ Library           JSONLibrary
 *** Keywords ***
 Click To Element
     [Arguments]    ${locator}
-    wait until element is visible    ${locator}    10s
-    click element    ${locator}
+    SeleniumLibrary.wait until element is visible    ${locator}    10s
+    SeleniumLibrary.click element    ${locator}
 
 Sendkey To Element
     [Arguments]    ${locator}    ${value}
@@ -146,5 +146,23 @@ Random name
     Return from keyword    ${name}
 
 Random phone
-    ${random}    Generate Random String    10    [NUMBERS]
-    Return from keyword    ${random}
+    ${pre}    Set variable    +855091
+    ${random}    Generate Random String    6    [NUMBERS]
+    ${number}    Set variable    ${pre}${random}
+    Return from keyword    ${number}
+
+divide to get intergral part
+    [Arguments]    ${num1}    ${num2}
+    ${num1}    Convert To Number    ${num1}
+    ${num2}    Convert To Number    ${num2}
+    ${result_ns}    Create Dictionary    x=${num1}    y=${num2}
+    ${result}    Evaluate    x//y    namespace=${result_ns}
+    Return From Keyword    ${result}
+
+divide to get the remainder
+    [Arguments]    ${num1}    ${num2}
+    ${num1}    Convert To Number    ${num1}
+    ${num2}    Convert To Number    ${num2}
+    ${result_ns}    Create Dictionary    x=${num1}    y=${num2}
+    ${result}    Evaluate    x%y    namespace=${result_ns}
+    Return From Keyword    ${result}
