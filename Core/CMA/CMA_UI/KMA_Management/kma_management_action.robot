@@ -205,23 +205,20 @@ Tinh expire date gia han goi cn cao cap
     ${get_day}    Convert to integer    ${day}
     ${Year_previous}    Sum    ${Year_bd}    ${year_mua}
     ${Year_next}    Sum    ${Year_previous}    1
-    FOR    ${i}    IN RANGE    0    ${month_km}
-        ${Month_previous}=    Convert Date    ${time}    result_format=%m
-        ${get_month_previous}    Convert to integer    ${Month_previous}
-        ${Year}=    Set Variable If    ${get_month_previous}<12    ${Year_previous}    ${Year_next}
-        ${get_year}=    Convert to integer    ${Year}
-        ${Month_next}    Sum    ${Month_previous}    1
-        ${get_month_next}    Convert to integer    ${Month_next}
-        ${Month}=    Set Variable If    ${get_month_previous}!=12    ${get_month_next}    1
-        ${get_month}=    Evaluate    '${Month}'.zfill(2)
-        ${get_day}=    Evaluate    '${day}'.zfill(2)
-        ${time2}    Set variable    ${get_year}-${get_month}-${get_day} 00:00
-        ${time2}    Convert date    ${time2}    result_format=datetime
-        ${year_get}    Convert date    ${time2}    result_format=%Y
-        ${time}    Set variable    ${time2}
-        ${Year_previous}    Set variable    ${year_get}
-        ${Year_next}    Sum    ${Year_previous}    1
-    END
+    ${Month_previous}=    Convert Date    ${time}    result_format=%m
+    ${get_month_previous}    Convert to integer    ${Month_previous}
+    ${Month_sum}    Sum    ${Month_previous}    ${month_km}
+    ${get_month_sum}    Convert to integer    ${Month_sum}
+    ${Year}=    Set Variable If    ${get_month_sum}>12    ${Year_next}    ${Year_previous}
+    ${get_year}=    Convert to integer    ${Year}
+    ${Month_next}    Minus    ${Month_sum}    12
+    ${get_month_next}    Convert to integer    ${Month_next}
+    ${Month}=    Set Variable If    ${get_month_next}>0    ${get_month_next}    ${get_month_sum}
+    ${get_month}=    Evaluate    '${Month}'.zfill(2)
+    ${tupleContainingEndDate}=    Evaluate    calendar.monthrange(${get_year}, ${Month})[1]
+    ${Day}=    Set Variable If    ${get_day}>${tupleContainingEndDate}    ${tupleContainingEndDate}    ${get_day}
+    ${get_day}=    Evaluate    '${Day}'.zfill(2)
+    ${time2}    Set variable    ${get_year}-${get_month}-${get_day} 00:00
     ${time_result}    Convert date    ${time2}    result_format=%d/%m/%Y
     Return from keyword    ${time_result}
 
