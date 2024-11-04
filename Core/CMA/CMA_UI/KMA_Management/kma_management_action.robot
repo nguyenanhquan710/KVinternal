@@ -253,3 +253,27 @@ Tinh expire date dang ky goi
     ${time3}    Subtract Time From Date    ${time2}    1 day    result_format=%d/%m/%Y
     Return from keyword    ${time3}
     [Teardown]
+
+Tinh so du sau khi nap
+    [Arguments]    ${sodutruoc}    ${sodunap}
+    ${sodu_sau}    Sum    ${sodutruoc}    ${sodunap}
+    ${sodu_s}    Convert to integer    ${sodu_sau}
+    ${sodu}    Convert to string    ${sodu_s}
+    Return from keyword    ${sodu}
+
+Validate thong tin sau khi nap tien
+    [Arguments]    ${retailer_code}    ${user}    ${password}    ${sodu_truockhinap}    ${sotien_nap}
+    Dang nhap cma retail    ${retailer_code}    ${user}    ${password}
+    Vao trang thanh toan KMA    ${retailer_code}
+    Wait until element is visible    ${iframe_kma}    20s
+    Select Frame    ${iframe_kma}
+    Wait until element is visible    ${lbl_soduhientai}    50s
+    ${sodu_ht}    Get price    ${lbl_soduhientai}
+    ${sodu_kq}    Tinh so du sau khi nap    ${sodu_truockhinap}    ${sotien_nap}
+    Should be equal    ${sodu_ht}    ${sodu_kq}
+
+Vao trang thanh toan KMA
+    [Arguments]    ${retailer_code}
+    ${url}    StringFormat.Format String    ${CMA_URL}#/KmaManagement#kiotcash    ${retailer_code}
+    Go to    ${url}
+    sleep    5s

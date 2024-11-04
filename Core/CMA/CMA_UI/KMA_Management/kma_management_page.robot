@@ -15,3 +15,4 @@ ${lbl_ngayhethan_ttgh_cma}    //span[@class='profile-info-item-label' and contai
 ${popup_gh_saphethan_cma}    //*[@class='swiper-slide swiper-slide-active']    # popup gian hang sap het han cua cma
 ${cb_khonghienthilai_popupghshh_cma}    //*[@class='checkmark']    # checkbox khong hien thi lai lan sau cua popup gian hang sap het han
 ${btn_close_popupghshh_cma}    (//*[@class='vodal-close'])[1]    # button close popup gian hang sap het han
+${lbl_soduhientai}    //*[@class='cash-info-title' and contains(text(),'Số dư hiện tại')]//following-sibling::div[@class='cash-info-amount']    # label gia tri so du hien tai tab thanh toan kma
