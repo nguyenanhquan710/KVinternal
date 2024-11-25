@@ -8,10 +8,11 @@ Resource          ../../../Share/javascript.robot
 *** Keywords ***
 Bam tao moi SO
     Sleep    3s
-    Click to element    ${btn_AddSpecialOffer}
-    Page Should Contain Element    ${lbl_createnewso}    3s
+    Click element js    ${btn_AddSpecialOffer}
+    Page Should Contain Element    ${lbl_createnewso}    20s
 
 Den trang danh sach SO
+    Sleep    3s
     Click to element    ${menu_item_specialoffer}
 
 Nhap thong tin SO co ban
@@ -59,7 +60,7 @@ Nhap thong tin SO co ban
     Click to element    ${lbl_tongtiensaudiscount}
     Scroll Element Into View    ${btn_save}
     Click to element    ${btn_save}
-    Wait until element is visible    ${alert_themmoithanhcong}    10s
+    Wait until element is visible    ${alert_themmoithanhcong}    20s
     Click element js    ${btn_dongalert}
 
 Lay thoi gian bat dau
@@ -144,7 +145,9 @@ Get menh gia voucher
 
 Sale vao danh sach thong bao click vao thong bao
     [Arguments]    ${SO_id}    ${SM_name}
+    Sleep    3s
     Click to element    ${icon_noti}
+    Sleep    2s
     ${noti_so}    Format String    ${item_noti_SMchuyenSale}    ${SO_id}    ${SM_name}
     Click to element    ${noti_so}
 
@@ -168,7 +171,9 @@ Tim va chon DSD
     Click to element    ${btn_xacnhan_chonDSD}
 
 DSD vao danh sach thong bao click vao thong bao chuyen duyet
+    Sleep    3s
     Click to element    ${icon_noti}
+    Sleep    3s
     Click to element    ${item_noti_chuyenDSDduyet}
 
 DSD xac nhan duyet SO
@@ -184,7 +189,9 @@ DSD xac nhan duyet SO
 
 Sale vao danh sach thong bao click vao noti SO da duoc duyet thanh cong
     [Arguments]    ${SO_id}
+    Sleep    3s
     Click to element    ${icon_noti}
+    Sleep    2s
     ${noti_so}    Format String    ${item_noti_duyetthanhcong}    ${SO_id}
     Click to element    ${noti_so}
 
@@ -198,6 +205,7 @@ Sale play SO
 
 Den trang SO cho DSD/BDM xac nhan khong thay SO vua tao
     [Arguments]    ${SO_id}
+    sleep    3s
     Click element js    ${btn_SOchoDSDxacnhan}
     Wait Until Element Is Visible    ${lbl_SOchoDSDxacnhan}    7s
     ${btn_xacnhan}    Format String    ${btn_DSDxacnhan}    ${SO_id}

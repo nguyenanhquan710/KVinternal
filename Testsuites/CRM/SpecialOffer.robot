@@ -20,7 +20,7 @@ TaoSO                 [Template]                        Tao SO co ban tai khoan 
                       Internal test                     Bảng giá chung                  Bán          Gói hỗ trợ    12          testautokhongsua    1             200000            0                  2400000                   2200000
 
 Get verf code         [Template]                        Get verify code
-                      kms_kvcrm_test_02@kiotviet.com    Kiotviet@125!                   Sale
+                      kms_kvcrm_test_04@kiotviet.com    Kiotviet@1234                   SM
 
 *** Keywords ***
 Tao SO co ban tai khoan sale
@@ -63,8 +63,8 @@ Tao SO co ban tai khoan sale
     Sale vao danh sach thong bao click vao noti SO da duoc duyet thanh cong    ${SO_ID}
     Sale play SO
     Validate thong tin chi tiet SO    ${ten_campaign}    CMA    ${fullname_sale}    ${ten_gianhang}    ${ten_banggia}    ${loai_hddv}    ${goi_hopdong}    ${thoi_han}    ${so_cuahang}    ${tongtientruocdiscount}    ${tongtiensaudiscount}    ${khuyenmai_tien}    0
-    Dang nhap cma retail    ${ten_gianhang}    admin    Citigo@123
-    Vao trang thong tin gian hang kma    ${ten_gianhang}
+    Dang nhap cma retail    ${ten_gianhang}    admin    kiotviet123456
+    Vao trang goi dich vu kma    ${ten_gianhang}
     Validate thong tin SO kma    ${goi_hopdong}    ${thoi_han}    ${khuyenmai_tien}    ${tongtiensaudiscount}    ${tongtientruocdiscount}
     Close all browsers
 

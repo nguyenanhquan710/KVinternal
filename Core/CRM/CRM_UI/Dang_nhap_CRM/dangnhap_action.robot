@@ -45,7 +45,6 @@ Dang nhap live
     Run keyword if    "${status}" == "True"    Dien verify code va dang nhap    ${googleuser}    ${passphrase}    ${role}
     ...    ELSE IF    "${status3}"=="True"    Try another way va dang nhap    ${googleuser}    ${passphrase}    ${role}
     ...    ELSE IF    "${status2}"=="True"    Chon dien verify code va dang nhap    ${googleuser}    ${passphrase}    ${role}
-    Sleep    5s
     SeleniumLibrary.Select window    Main
     Sleep    20s
 
@@ -55,6 +54,7 @@ Dang nhap
     SeleniumLibrary.Input Text    ${txt_password}    ${password}
     Click button    ${btn_submit}
     Page Should Contain Element    ${title_homepage}    5s
+    Sleep    5s
 
 Dien verify code va dang nhap
     [Arguments]    ${googleuser}    ${passphrase}    ${role}

@@ -11,7 +11,7 @@ Library           Process
 
 *** Test Cases ***
 Dang nhap vao kvcrm
-    Dang nhap live    kms_kvcrm_test_04@kiotviet.com    Kiotviet@1234    Kiotviet@1234    SM
+    Dang nhap live    kms_kvcrm_test_04@kiotviet.com    Kiotviet@@1234!    Kiotviet@1234    SM
     Page Should Contain Element    ${module_lead}
     # Close window
     Click module lead    10
