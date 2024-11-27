@@ -60,7 +60,7 @@ ${btn_play}       //*[@id='SpecialOffer_detailView_basicAction_Play']    # butto
 ${popup_confirmplaySO}    //*[@id='SpecialOffer_detailView_basicAction_Play']    # popup confirm ban co muon bat dau campaign
 ${btn_yes_confirmplaySO}    //*[@class='btn btn-primary']    # button yes confirm play SO
 ${btn_tamdung_SO}    //*[@id='SpecialOffer_detailView_basicAction_Tạm_dừng']    # button tam dung SO trong trang chi tiet SO
-${btn_SOchoDSDxacnhan}    //*[@id='SpecialOffer_listView_basicAction_SO_chờ_DSD/BDM_xác_nhận']    # button SO cho DSD/BDM xac nhan
+${btn_SOchoDSDxacnhan}    //*[contains(@onclick,'DSD')]    # button SO cho DSD/BDM xac nhan
 ${lbl_SOchoDSDxacnhan}    //*[contains(text(),'Special Offer chờ DSD/BDM xác nhận')]    # label Special offer cho dsd/bdm xac nhan
 ${msg_confirm_dacothaydoitruocdo}    //*[contains(text(),'Đã có thay đổi trước đó. Bạn có chắc chắn muốn lưu?')]    # messege confirm da co thay doi truoc do. ban co chac chan muon luu
 ${btn_xacnhan_dacothaydoi_muonluu}    //*[@class='btn btn-success btn-comfirm-popup-chaned-before']    # button xac nhan da co thay doi truoc do, ban co chac chan muon luu
