@@ -165,3 +165,32 @@ Get so du vi
     Log    ${resp.json()}
     ${price}    Get Value From Json    ${resp.json()}    $..amount
     Return from keyword    ${price}[0]
+
+
+Post create upgrade goi chuyen nghiep
+     [Arguments]    ${retailer_id}    ${year}
+    ${credential}=    Set variable    {"retailer_id":${retailer_id},"year_count":${year},"package_id":2,"is_receive_contract":false}
+    ${headers1}=    Create Dictionary    Content-Type=application/json    authorization=${bearertoken}
+    Create Session    ali    ${KMA_API_URL}    headers=${headers1}    verify=True
+    ${resp}=    Post Request    ali    v1/orders/createUpgradeUsecase    data=${credential}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    Log    ${resp.json()}
+    ${ref_id}    Get Value From Json    ${resp.json()}    $..ref_id
+    Log    ${ref_id}
+    ${order_id}    Get Value From Json    ${resp.json()}    $..id
+    Log    ${ref_id}
+    Return from keyword    ${order_id}[0]    ${ref_id}[0]
+
+Post create upgrade goi cao cap
+     [Arguments]    ${retailer_id}    ${year}
+    ${credential}=    Set variable    {"retailer_id":${retailer_id},"year_count":${year},"package_id":3,"is_receive_contract":false}
+    ${headers1}=    Create Dictionary    Content-Type=application/json    authorization=${bearertoken}
+    Create Session    ali    ${KMA_API_URL}    headers=${headers1}    verify=True
+    ${resp}=    Post Request    ali    v1/orders/createUpgradeUsecase    data=${credential}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    Log    ${resp.json()}
+    ${ref_id}    Get Value From Json    ${resp.json()}    $..ref_id
+    Log    ${ref_id}
+    ${order_id}    Get Value From Json    ${resp.json()}    $..id
+    Log    ${ref_id}
+    Return from keyword    ${order_id}[0]    ${ref_id}[0]

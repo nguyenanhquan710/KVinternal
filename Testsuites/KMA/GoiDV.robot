@@ -49,6 +49,15 @@ NaptienTT
     [Template]    Nap tien thanh toan
     kmaautotest    20000
 
+NanggoiChuyenNghiep
+    [Template]    Nang goi co ban len chuyen nghiep
+    kmaautotest    5    6    29400000
+Nanggoicaocap
+    [Template]    Nang goi chuyen nghiep len cao cap
+    kmaautotest    3     6    17640000
+Nanggoicobanlencaocap
+    [Template]   Nang goi co ban len cao cap
+    kmaautotest    5     12     29400000
 *** Keywords ***
 Mua moi Goi DV ho tro
     [Arguments]    ${retailer_code}    ${year_mua}    ${amount}
@@ -152,3 +161,42 @@ Nap tien thanh toan
     Post thanh toan webhook    ${order_id}    ${retailer_id}    ${kf_request_id}    ${bank_transfer_content}    ${sotien_nap}
     Validate thong tin sau khi nap tien    ${retailer_code}    admin    Kiotviet123456    ${sodubandau}    ${sotien_nap}
     Close Browser
+
+Nang goi co ban len chuyen nghiep
+    [Arguments]    ${retailer_code}    ${year_mua}    ${month_km}    ${amount}
+    Fill env CMA    ${env}
+    Init test CMA environment    ${retailer_code}
+    ${retailer_id}    Get RetailerID    ${retailer_code}
+    Reset goi ve ho tro tren QLKV va cho    ${retailer_id}
+    Kiem tra goi dang la ho tro    ${retailer_id}
+    ${order_id}    ${ref_id}    Post create upgrade goi chuyen nghiep    ${retailer_id}    ${year_mua}
+    ${kf_request_id}    ${bank_transfer_content}    post continue payment    ${order_id}
+    Post thanh toan webhook    ${order_id}    ${retailer_id}    ${kf_request_id}    ${bank_transfer_content}    ${amount}
+    Validate thong tin sau khi gia han goi cn cao cap tren kma    ${retailer_code}    admin    Kiotviet123456    GÓI CHUYÊN NGHIỆP    ${year_mua}    ${month_km}
+    Close Browser
+     #[Teardown]    Reset goi ve ho tro tren qlkv    ${retailer_id}
+Nang goi chuyen nghiep len cao cap
+    [Arguments]    ${retailer_code}    ${year_mua}    ${month_km}    ${amount}
+    Fill env CMA    ${env}
+    Init test CMA environment    ${retailer_code}
+    ${retailer_id}    Get RetailerID    ${retailer_code}
+    Reset goi ve chuyen nghiep tren qlkv va cho   ${retailer_id}
+    Kiem tra goi dang la chuyen nghiep    ${retailer_id}
+    ${order_id}    ${ref_id}    Post create upgrade goi cao cap    ${retailer_id}    ${year_mua}
+    ${kf_request_id}    ${bank_transfer_content}    post continue payment    ${order_id}
+    Post thanh toan webhook    ${order_id}    ${retailer_id}    ${kf_request_id}    ${bank_transfer_content}    ${amount}
+    Validate thong tin sau khi nang goi cao cap tren KMA     ${retailer_code}    admin    Kiotviet123456    GÓI CAO CẤP    ${year_mua}    ${month_km}
+    Close Browser
+Nang goi co ban len cao cap
+    [Arguments]    ${retailer_code}    ${year_mua}    ${month_km}    ${amount}
+    Fill env CMA    ${env}
+    Init test CMA environment    ${retailer_code}
+    ${retailer_id}    Get RetailerID    ${retailer_code}
+    Reset goi ve ho tro tren QLKV va cho    ${retailer_id}
+    Kiem tra goi dang la ho tro    ${retailer_id}
+    ${order_id}    ${ref_id}    Post create upgrade goi cao cap    ${retailer_id}    ${year_mua}
+    ${kf_request_id}    ${bank_transfer_content}    post continue payment    ${order_id}
+    Post thanh toan webhook    ${order_id}    ${retailer_id}    ${kf_request_id}    ${bank_transfer_content}    ${amount}
+    Validate thong tin sau khi nang goi cao cap tren KMA    ${retailer_code}    admin    Kiotviet123456    GÓI CAO CẤP    ${year_mua}    ${month_km}
+    Close Browser
+    # [Teardown]    Reset goi ve ho tro tren qlkv    ${retailer_id}
