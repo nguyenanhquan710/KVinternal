@@ -51,13 +51,13 @@ NaptienTT
 
 NanggoiChuyenNghiep
     [Template]    Nang goi co ban len chuyen nghiep
-    kmaautotest    5    6    29400000
+    kmaautotest    3    4    9722000
 Nanggoicaocap
     [Template]    Nang goi chuyen nghiep len cao cap
-    kmaautotest    3     6    17640000
+    kmaautotest    3     6    17647000
 Nanggoicobanlencaocap
     [Template]   Nang goi co ban len cao cap
-    kmaautotest    5     12     29400000
+    kmaautotest    5     12     29410000
 *** Keywords ***
 Mua moi Goi DV ho tro
     [Arguments]    ${retailer_code}    ${year_mua}    ${amount}
