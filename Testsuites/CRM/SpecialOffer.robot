@@ -16,7 +16,8 @@ Library           Process
 *** Variables ***
 
 *** Test Cases ***    ten_campaign                      ten_banggia                     loai_hddv    goi_hdddv     thoi_han    gian_hang           so_cuahang    khuyenmai_tien    khuyenmai_thang    tongtien_truocdiscount    tongtien_saudiscount
-TaoSO                 [Template]                        Tao SO co ban tai khoan sale
+TaoSO                 [Tags]                            STG                             CRM
+                      [Template]                        Tao SO co ban tai khoan sale
                       Internal test                     Bảng giá chung                  Bán          Gói hỗ trợ    12          testautokhongsua    1             200000            0                  2400000                   2200000
 
 Get verf code         [Template]                        Get verify code
