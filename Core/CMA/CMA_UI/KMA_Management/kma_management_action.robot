@@ -9,6 +9,7 @@ Resource          ../../../Share/javascript.robot
 Resource          ../../CMA_API/api_package_cma.robot
 Resource          ../QLKV/QLKV_action.robot
 Library           DateTime
+
 *** Keywords ***
 Vao trang goi dich vu kma
     [Arguments]    ${retailer_code}
@@ -279,25 +280,23 @@ Vao trang thanh toan KMA
     sleep    5s
 
 Tinh ngay het han khi nang goi
-    [Arguments]      ${yearmua}       ${month_km}
-    ${from_date}=    Get Current Date    result_format=datetime     exclude_millis=true
-    log     ${from_date.day}
-    ${new_year}     Evaluate    (${month_km}//12)+${yearmua}
-    ${new_month}     Evaluate    ${month_km}%12
-    ${year_subtract}      evaluate      ${from_date.year}+${new_year}
-    ${month_subtract}      evaluate      ${from_date.month}+${new_month}
-    ${end_year}      Evaluate    (${month_subtract}//12)+${year_subtract}
-    ${end_month}       Evaluate    (${month_subtract}%12)
-    ${end_month2}=     Evaluate    '${end_month}'.zfill(2)
+    [Arguments]    ${yearmua}    ${month_km}
+    ${from_date}=    Get Current Date    result_format=datetime    exclude_millis=true
+    ${year_mua}    Evaluate    (${month_km}//12)+${yearmua}
+    ${month_mua}    Evaluate    ${month_km}%12
+    ${year_subtract}    evaluate    ${from_date.year}+${year_mua}
+    ${month_subtract}    evaluate    ${from_date.month}+${month_mua}
+    ${month_next}    Evaluate    ${month_subtract}-12
+    ${month_final}=    Set Variable If    ${month_next}>0    ${month_next}    ${month_subtract}
+    ${year_next}    Evaluate    ${year_subtract}+1
+    ${year}    Set Variable If    ${month_subtract}>12    ${year_next}    ${year_subtract}
     ${tupleContainingEndDate}=    Evaluate    calendar.monthrange(${from_date.year}, ${from_date.month})[1]
-    ${day}=      Set Variable  if    ${from_date.day}>${tupleContainingEndDate}    ${tupleContainingEndDate}     ${from_date.day}
-    ${day_last}=       Evaluate     '${from_date.day}'.zfill(2)
-    Log     ${day_last}
-    #Log    ${year_subtract}
-    
-    ${pre_end_date}     CATENATE    SEPARATOR=-     ${end_year}      ${end_month2}     ${day_last}       
-    ${result}    Convert Date    ${pre_end_date}      result_format=%d/%m/%Y
-    Return From Keyword       ${result}
+    ${day_last}=    Set Variable if    ${from_date.day}>${tupleContainingEndDate}    ${tupleContainingEndDate}    ${from_date.day}
+    ${month}=    Evaluate    '${month_final}'.zfill(2)
+    ${day}=    Evaluate    '${day_last}'.zfill(2)
+    ${pre_end_date}    CATENATE    SEPARATOR=-    ${year}    ${month}    ${day}
+    ${result}    Convert Date    ${pre_end_date}    result_format=%d/%m/%Y
+    Return From Keyword    ${result}
 
 Validate thong tin sau khi nang goi cao cap tren KMA
     [Arguments]    ${retailer_code}    ${user}    ${password}    ${packagename}    ${year_mua}    ${month_km}

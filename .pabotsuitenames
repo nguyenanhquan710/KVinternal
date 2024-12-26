@@ -1,8 +1,7 @@
-datasources:11aab3052afae7fd622e127bcd454703331dcbef
-commandlineoptions:93da88d50cf0c6696b7deb7bebdd56c432db2104
+datasources:80c1549f3832d5476102d227166e646837c54853
+commandlineoptions:e3f17e5ac778ba14560c11c4ff6c54db4f8ab6ea
 suitesfrom:no-suites-from-option
-file:b0c317c7a3276d2e42e174af765c5b7167902d31
---suite Login CRM.User02
---suite Login CRM.User03
---suite Login CRM.User04
---suite Login CRM.User05
+file:dfd7a54fbbf90c2f1246a9f7db55dd2f6ba1b8b8
+--suite Testsuites.KMA.GoiDVCC
+--suite Testsuites.KMA.GoiDVCN
+--suite Testsuites.KMA.GoiDVHT

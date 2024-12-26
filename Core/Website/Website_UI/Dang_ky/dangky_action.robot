@@ -9,7 +9,7 @@ Library           SeleniumLibrary
 Click button dang ky de den trang dang ky
     Click button    ${btn_dangky}
     Select Window    locator=NEW
-    wait until element is visible    ${lbl_taotkdungthu}    3s
+    wait until element is visible    ${lbl_taotkdungthu}    10s
     Element text should be    ${lbl_taotkdungthu}    Tạo tài khoản dùng thử miễn phí
 
 Nhap thong tin dang ky

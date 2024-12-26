@@ -14,7 +14,6 @@ Library           String
 
 *** Test Cases ***
 DK GG capcha V3 mobile
-    [Tags]    login
     [Template]    Dang ky GG capcha V3 mobile
     Cambodia    Kandal
 

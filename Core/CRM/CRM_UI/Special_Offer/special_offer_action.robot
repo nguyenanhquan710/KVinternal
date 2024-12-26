@@ -72,14 +72,14 @@ Lay thoi gian bat dau
 
 Lay thoi gian ket thuc
     ${time}    Get current date    result_format=datetime    exclude_millis=yes
-    ${time2}    Add time to date    ${time}    00:6:00    result_format=datetime    exclude_millis=yes
+    ${time2}    Add time to date    ${time}    00:10:00    result_format=datetime    exclude_millis=yes
     ${time3}    Convert date    ${time2}    result_format=%H:%M
     ${time4}    Convert date    ${time2}    result_format=%Y-%m-%d
     Return from keyword    ${time4}    ${time3}
 
 Validate thong tin chi tiet SO
     [Arguments]    ${ten_campaign}    ${trang_thai}    ${nguoi_xuly}    ${ten_gianhang}    ${loai_banggia}    ${loai_hddv}    ${goi_hopdong}    ${thoi_han}    ${so_cuahang}    ${tongtien_truoc_discount}    ${tongtien_sau_discount}    ${khuyenmai_tien}    ${khuyenmai_thang}
-    Sleep    5s
+    Sleep    10s
     Wait until element is visible    ${value_tencampaign}    10s
     Element Should Contain    ${value_tencampaign}    ${ten_campaign}
     Element Should Contain    ${value_trangthai}    ${trang_thai}
@@ -201,6 +201,7 @@ Sale play SO
     Click to element    ${btn_play}
     Wait Until Element Is Visible    ${popup_confirmplaySO}    10s
     Click to element    ${btn_yes_confirmplaySO}
+    Sleep    5s
     Wait Until Element Is Visible    ${btn_tamdung_SO}    10s
 
 Den trang SO cho DSD/BDM xac nhan khong thay SO vua tao

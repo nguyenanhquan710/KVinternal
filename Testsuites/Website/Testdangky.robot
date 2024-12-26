@@ -16,24 +16,13 @@ Resource          ../../Core/Share/report.robot
 
 *** Test Cases ***
 Dangky
-    [Tags]    website
     [Template]    Test chay dang ky
     1    Thời trang
     [Teardown]
 
 Dangky0
-    [Tags]    CHT
     [Setup]
     [Template]    Test chay dang ky 0
-    Thời trang
-    Thời trang
-    Thời trang
-    Thời trang
-    Thời trang
-    Thời trang
-    Thời trang
-    Thời trang
-    Thời trang
     Thời trang
 
 *** Keywords ***

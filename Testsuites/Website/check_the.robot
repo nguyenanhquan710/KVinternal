@@ -8,6 +8,7 @@ Resource          ../../Config/EnvWebsite/envi.robot
 
 *** Test Cases ***
 Check the
+    [Tags]    Website    STG    Golive
     # Open Browser    ${url}    chrome
     # Maximize Browser Window
     Page Should Contain element    //meta[@name="facebook-domain-verification"]

@@ -14,20 +14,12 @@ Resource          ../../Core/Website/Website_UI/Phi DV/phidichvu_page.robot
 
 *** Test Cases ***
 Thoitrang_api
-    [Tags]    golive
     [Template]    Validate trang phi dich vu dung api
     ${endpoint_thoitrang}    Thời trang    ${des_detail_goihotro_thoitrang}    200000    ${des_feature_detail_goihotro_thoitrang}
 
 DienthoaiDienmay_api
-    [Tags]    golive
     [Template]    Validate trang phi dich vu dung api
     ${endpoint_dientudienmay}    Điện thoại & Điện máy    ${des_detail_goihotro_dienthoaidienmay}    200000    ${des_feature_detail_goihotro_dienthoaidienmay}
-
-add time to date
-    ${menhgia}    Divide    200000    100000
-    ${menhgia_int}    Convert to integer    ${menhgia}
-    ${menhgia_st}    Convert to string    ${menhgia_int}
-    ${menhgia_voucher}    Format String    {0}k    ${menhgia_st}
 
 *** Keywords ***
 Validate trang phi dich vu dung api

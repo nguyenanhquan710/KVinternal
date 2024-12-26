@@ -12,4 +12,4 @@ Resource          ../../Config/EnvDoanhthu/envi_doanhthu.robot
 Dangnhap1
     [Tags]    doanhthu
     [Template]    Dang nhap va vao dashboard
-    kms_kvcrm_test_02@kiotviet.com    Kiotviet@125!    Sale    1
+    kms_kvcrm_test_02@kiotviet.com    Kiotviet@134!    Kiotviet@125!    Sale    1

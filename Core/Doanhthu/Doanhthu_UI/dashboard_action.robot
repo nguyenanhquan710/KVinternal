@@ -6,12 +6,12 @@ Resource          dashboard_page.robot
 
 *** Keywords ***
 Dang nhap va vao dashboard
-    [Arguments]    ${googleuser}    ${passphrase}    ${role}    ${j}
+    [Arguments]    ${googleuser}    ${googlepass}    ${passphrase}    ${role}    ${j}
     FOR    ${i}    IN RANGE    ${j}
         open browser    ${DOANHTHU_URL}    Chrome
         Maximize Browser Window
         sleep    2s
-        Dang nhap live    ${googleuser}    ${passphrase}    ${role}
+        Dang nhap live    ${googleuser}    ${googlepass}    ${passphrase}    ${role}
         Wait until element is visible    ${icon_home_dt}    10s
         Close browser
     END
