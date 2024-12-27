@@ -15,13 +15,16 @@ Library           Process
 
 *** Variables ***
 
-*** Test Cases ***    ten_campaign                      ten_banggia                     loai_hddv    goi_hdddv     thoi_han    gian_hang           so_cuahang    khuyenmai_tien    khuyenmai_thang    tongtien_truocdiscount    tongtien_saudiscount
-TaoSO                 [Tags]                            STG                             CRM          golive
+*** Test Cases ***    ten_campaign                      ten_banggia                           loai_hddv    goi_hdddv     thoi_han    gian_hang           so_cuahang    khuyenmai_tien    khuyenmai_thang    tongtien_truocdiscount    tongtien_saudiscount
+TaoSO                 [Tags]                            STG                                   CRM          golive
                       [Template]                        Tao SO co ban tai khoan sale
-                      Internal test                     Bảng giá chung                  Bán          Gói hỗ trợ    12          testautokhongsua    1             200000            0                  2400000                   2200000
+                      Internal test                     Bảng giá chung                        Bán          Gói hỗ trợ    12          testautokhongsua    1             200000            0                  2400000                   2200000
 
 Get verf code         [Template]                        Get verify code
-                      kms_kvcrm_test_04@kiotviet.com    Kiotviet@1234                   SM
+                      kms_kvcrm_test_04@kiotviet.com    Kiotviet@1234                         SM
+
+CheckQR-SO            [Template]                        Xem thong tin chuyen khoan tren SO
+                      nguyenhue0899874547
 
 *** Keywords ***
 Tao SO co ban tai khoan sale
@@ -76,3 +79,16 @@ Get verify code
     ${result}=    Run Process    echo ${passphrase}| authenticator --data Auth\\${role} generate --refresh once    shell=TRUE
     ${match}    Get Regexp Matches    ${result.stdout}    ${googleuser}: ([\\d]{6})    1
     ${ver_code}    Set variable    ${match}[0]
+
+Xem thong tin chuyen khoan tren SO
+    [Arguments]    ${ten_gianhang}
+    open browser    ${CRM_URL}    Chrome    alias=salebrowser
+    Maximize Browser Window
+    sleep    2s
+    ${username_sale}    ${password_sale}    ${passphrase_sale}    ${fullname_sale}    Lay thong tin user    ${CRM_USER_SALE}
+    Dang nhap thanh cong    ${username_sale}    ${password_sale}    ${passphrase_sale}    Sale
+    Den trang danh sach SO
+    Nhap ten gian hang vao o search    ${ten_gianhang}
+    Click button Search tren danh sach SO
+    Click vao detail SO    ${ten_gianhang}
+    Click vao thong tin chuyen khoan tren SO    ${ten_gianhang}
