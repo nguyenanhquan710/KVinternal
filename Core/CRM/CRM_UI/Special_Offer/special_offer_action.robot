@@ -217,3 +217,24 @@ Neu hien messege confirm co thay doi truoc do thi xac nhan
     Sleep    3s
     ${status}=    Run Keyword And Return Status    Element should be visible    ${msg_confirm_dacothaydoitruocdo}
     Run keyword if    "${status}" == "True"    Click to element    ${btn_xacnhan_dacothaydoi_muonluu}
+
+Nhap ten gian hang vao o search
+    [Arguments]    ${ten_gianhang}
+    Click to element    ${txt_tengianhangso}
+    SeleniumLibrary.Input Text    ${txt_tengianhangso}    ${ten_gianhang}
+
+Click button search tren danh sach SO
+    Click element    ${btn_search_dsso}
+
+Click vao detail SO
+    [Arguments]    ${ten_gianhang}
+    ${lbl_tengianhang_cl}    StringFormat.Format String    ${lbl_tengianhang_dsso}    ${ten_gianhang}
+    sleep    3s
+    click element js    ${lbl_tengianhang_cl}
+
+Click vao thong tin chuyen khoan tren SO
+    [Arguments]    ${ten_gianhang}
+    click element    ${btn_thongtinchuyenkhoanso}
+    ${title_popup_ttckSO}    Format String    ${txt_title_popup_thong_tin_chuyen_khoan_so}    ${ten_gianhang}
+    Wait Until Element Is Visible    ${title_popup_ttckSO}
+    Wait Until Element Is Visible    ${txt_noi_dung_popup_ttck_so}
