@@ -65,3 +65,9 @@ ${lbl_SOchoDSDxacnhan}    //*[contains(text(),'Special Offer chờ DSD/BDM xác 
 ${msg_confirm_dacothaydoitruocdo}    //*[contains(text(),'Đã có thay đổi trước đó. Bạn có chắc chắn muốn lưu?')]    # messege confirm da co thay doi truoc do. ban co chac chan muon luu
 ${btn_xacnhan_dacothaydoi_muonluu}    //*[@class='btn btn-success btn-comfirm-popup-chaned-before']    # button xac nhan da co thay doi truoc do, ban co chac chan muon luu
 ${lbl_goihopdong_addSO}    //*[contains(text(),'Gói hợp đồng')]    # Label Gói hợp đồng trang them moi SO
+${btn_search_dsso}    //button[contains(text(),'Search')]    # button search man danh sach SO
+${lbl_tengianhang_dsso}    //*[@class='listViewEntryValue medium' and contains(text(),'{0}')]    # label ten gian hang man danh sach SO
+${txt_tengianhangso}    //input[@name='merchant_code']    # nhập tên gian hàng search so
+${btn_thongtinchuyenkhoanso}    //button[contains(text(),'Thông tin chuyển khoản')]    # button thông tin chuyển khoản so
+${txt_title_popup_thong_tin_chuyen_khoan_so}    //*[contains(text(),'{0}')]    # Tiêu đề popup Thông tin chuyển khoản SO
+${txt_noi_dung_popup_ttck_so}    //span[@id='bank_transfer_content']    # Nội dung chuyển khoản thông tin SO
