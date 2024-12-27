@@ -1,5 +1,6 @@
 *** Settings ***
 Suite Setup       Init test environment CRM    ${env}
+Suite Teardown    SeleniumLibrary.Close all browsers
 Test Setup
 Library           SeleniumLibrary    #Test Teardown    After test giao dien CRM
 Resource          ../../Config/EnvCRM/envi_crm.robot
@@ -21,7 +22,7 @@ TaoSO                 [Tags]                            STG                     
                       Internal test                     Bảng giá chung                        Bán          Gói hỗ trợ    12          testautokhongsua    1             200000            0                  2400000                   2200000
 
 Get verf code         [Template]                        Get verify code
-                      kms_kvcrm_test_04@kiotviet.com    Kiotviet@1234                         SM
+                      kms_kvcrm_test_02@kiotviet.com    Kiotviet@125!                         Sale
 
 CheckQR-SO            [Template]                        Xem thong tin chuyen khoan tren SO
                       nguyenhue0899874547
@@ -92,3 +93,4 @@ Xem thong tin chuyen khoan tren SO
     Click button Search tren danh sach SO
     Click vao detail SO    ${ten_gianhang}
     Click vao thong tin chuyen khoan tren SO    ${ten_gianhang}
+    Close Browser
