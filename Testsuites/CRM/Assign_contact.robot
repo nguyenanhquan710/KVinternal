@@ -7,6 +7,7 @@ Resource          ../../Core/CRM/CRM_UI/Asign_KVCRN/Asign_variable.robot
 Resource          ../../Config/EnvCRM/envi_crm.robot
 Resource          ../../Core/CRM/CRM_UI/Asign_KVCRN/Assign_key.robot
 Resource          ../../Core/CRM/CRM_UI/Dang_nhap_CRM/dangnhap_action.robot
+Resource          ../../Core/CRM/CRM_UI/Contact/contact_action.robot
 
 *** Test Cases ***
 Assign contact
@@ -16,21 +17,19 @@ Assign contact
     click element    ${module_contact}
     Changes assign contact    Lê Thị May - Tester
 
-Relatetab Contact
+Check relatetab
+    [Template]    Chi tiet contact
+    test020620252
+
+*** Keywords ***
+Chi tiet contact
+    [Arguments]    ${hoten_kh}
     ${username_sale}    ${password_sale}    ${passphrase_sale}    ${fullname_sale}    Lay thong tin user    ${CRM_USER_SALE}
     Dang nhap thanh cong    ${username_sale}    ${password_sale}    ${passphrase_sale}    Sale
     Page Should Contain Element    ${module_contact}
     Click element    ${module_contact}
     Wait until element is visible    ${input_hoten}    10s
-    Chi tiet contact
-    Sleep    5s
-
-*** Keywords ***
-Chi tiet contact
-    SeleniumLibrary.Input Text    ${input_hoten}    test020620252
-    Click element    ${btn_search}
-    Sleep    5s
-    Click element    ${contact_mau}
+    Tim kiem contact theo ho ten khach hang    ${hoten_kh}
     Wait until element is visible    ${relatetab_contactsummary}    10s
     Click element    ${relatetab_contactsummary}
     Wait until element is visible    ${summary_mail}    5s
