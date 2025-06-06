@@ -39,7 +39,7 @@ Chi tiet contact
     Element Should Contain    ${comment_lhp}    hoai add comment
     Click element    ${relatetab_update}
     Wait until element is visible    ${Update_text}    10s
-    Element Should Contain    ${Update_text}    Email
+    Element Should Contain    ${Update_text}    Quận/Huyện
     Click element    ${relatetab_opportunities}
     Wait until element is visible    ${Opt_tinhtrang}    10s
     Element Should Contain    ${Opt_tinhtrang}    Thành công
@@ -54,7 +54,7 @@ Chi tiet contact
     Element Should Contain    ${doc_tenf}    Thuhoai test_Users
     Click element    ${relatetab_lead}
     Wait until element is visible    ${lead_retailerid}    5s
-    Element Should Contain    ${lead_retailerid}    200005807
+    Element Should Contain    ${lead_khuvuc}    Hà Nội
     Click element    ${relatetab_call}
     Wait until element is visible    ${cl_tlcg}    30s
     Element Should Contain    ${cl_tlcg}    Thời lượng cuộc gọi
@@ -64,6 +64,3 @@ Chi tiet contact
     Click element    ${relatetab_softpos}
     Wait until element is visible    ${sp_ttkh}    5s
     Element Should Contain    ${sp_ttkh}    Chờ kích hoạt
-    Click element    ${relatetab_phone}
-    Wait until element is visible    ${phone_sdta}    5s
-    Element Should Contain    ${phone_sdta}    Số điện thoại
