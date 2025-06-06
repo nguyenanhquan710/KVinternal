@@ -11,7 +11,7 @@ Dang nhap thanh cong
     Run keyword if    '${env}'=='live'    Dang nhap live    ${username}    ${password}    ${passphrase}    ${role}
     ...    ELSE    Dang nhap    ${username}    ${password}
     Neu hien popup contact sap thu hoi thi dong lai
-    Wait until alert is visible and click button allow    ${alert_chrome}    ${btn_allow}
+    #Wait until alert is visible and click button allow    ${alert_chrome}    ${btn_allow}
     Sleep    3s
 
 Neu hien popup contact sap thu hoi thi dong lai
@@ -53,7 +53,8 @@ Dang nhap
     SeleniumLibrary.Input Text    ${txt_username}    ${username}
     SeleniumLibrary.Input Text    ${txt_password}    ${password}
     Click button    ${btn_submit}
-    Page Should Contain Element    ${title_homepage}    5s
+    Sleep    5s
+    Title should be    staging - Home
     Sleep    5s
 
 Dien verify code va dang nhap

@@ -7,7 +7,7 @@ Resource          ../EnvCMA/envi_cma.robot
 &{sale}           user=phi.lh    password=Golive123    fullname=Lê Hoàng Phi - TSSGN3    passphrase=0
 &{sm}             user=huong.lt2    password=Golive123    fullname=Lê Thị Hường - SM TSSGN3    passphrase=0
 &{dsd}            user=hong.lta1    password=Golive123    fullname=Lê Thị Ánh Hồng - DSD    passphrase=0
-&{sale_live}      user=kms_kvcrm_test_02@kiotviet.com    password=Kiotviet@134!    fullname=Test Opss - Internal    passphrase=Kiotviet@125!
+&{sale_live}      user=kms_kvcrm_test_02@kiotviet.com    password=Kiotviet@123!!!    fullname=Test Opss - Internal    passphrase=Kiotviet@125!
 &{sm_live}        user=kms_kvcrm_test_04@kiotviet.com    password=Kiotviet@1234    fullname=Internal test SM -01    passphrase=Kiotviet@1234
 &{dsd_live}       user=kms_kvcrm_test_03@kiotviet.com    password=Kiotviet@123    fullname=1030 - test HTKT    passphrase=Kiotviet@123
 
