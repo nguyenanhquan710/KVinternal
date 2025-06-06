@@ -21,47 +21,50 @@ Relatetab Contact
     Dang nhap thanh cong    ${username_sale}    ${password_sale}    ${passphrase_sale}    Sale
     Page Should Contain Element    ${module_contact}
     Click element    ${module_contact}
-    Page Should Contain Element    ${ban_ghi_dau_contact}
+    Wait until element is visible    ${input_hoten}    10s
     Chi tiet contact
     Sleep    5s
 
 *** Keywords ***
 Chi tiet contact
-    Click element    ${ban_ghi_dau_contact}
+    SeleniumLibrary.Input Text    ${input_hoten}    test020620252
+    Click element    ${btn_search}
     Sleep    5s
+    Click element    ${contact_mau}
+    Wait until element is visible    ${relatetab_contactsummary}    10s
     Click element    ${relatetab_contactsummary}
-    Sleep    5s
-    Element Should Contain    ${summary_tenkh}    Họ & tên khách hàng
+    Wait until element is visible    ${summary_mail}    5s
+    Element Should Contain    ${summary_mail}    0987478589@gmail.com
     Click element    ${relatetab_comment}
-    Sleep    5s
+    Wait until element is visible    ${comment_lhp}    5s
     Element Should Contain    ${comment_lhp}    hoai add comment
     Click element    ${relatetab_update}
-    Sleep    10s
-    Element Should Contain    ${Update_tg}    Thời gian
+    Wait until element is visible    ${Update_text}    10s
+    Element Should Contain    ${Update_text}    Email
     Click element    ${relatetab_opportunities}
-    Sleep    10s
-    Element Should Contain    ${Opt_ch}    Cơ hội
+    Wait until element is visible    ${Opt_tinhtrang}    10s
+    Element Should Contain    ${Opt_tinhtrang}    Thành công
     Click element    ${relatetab_activities}
-    Sleep    5s
-    Element Should Contain    ${act_tmcv}    Tạo mới công việc
+    Wait until element is visible    ${act_mota}    5s
+    Element Should Contain    ${act_mota}    Mô tả của thu hoài
     Click element    ${relatetab_ticket}
-    Sleep    5s
-    Element Should Contain    ${tk_loaitk}    Loại ticket
+    Wait until element is visible    ${tk_nxl}    5s
+    Element Should Contain    ${tk_nxl}    Support Group
     Click element    ${relatetab_document}
-    Sleep    5s
-    Element Should Contain    ${doc_tenfd}    Tên Folder
+    Wait until element is visible    ${doc_tenf}    5s
+    Element Should Contain    ${doc_tenf}    Thuhoai test_Users
     Click element    ${relatetab_lead}
-    Sleep    5s
-    Element Should Contain    ${lead_retailerid}    Retailer ID
+    Wait until element is visible    ${lead_retailerid}    5s
+    Element Should Contain    ${lead_retailerid}    200005807
     Click element    ${relatetab_call}
-    Sleep    30s
+    Wait until element is visible    ${cl_tlcg}    30s
     Element Should Contain    ${cl_tlcg}    Thời lượng cuộc gọi
     Click element    ${relatetab_cskh}
-    Sleep    15s
+    Wait until element is visible    ${cskh_nhtl}    15s
     Element Should Contain    ${cskh_nhtl}    Ngày hỗ trợ lại (nếu có)
     Click element    ${relatetab_softpos}
-    Sleep    5s
-    Element Should Contain    ${sp_ttkh}    Tình trạng kích hoạt
+    Wait until element is visible    ${sp_ttkh}    5s
+    Element Should Contain    ${sp_ttkh}    Chờ kích hoạt
     Click element    ${relatetab_phone}
-    Sleep    5s
+    Wait until element is visible    ${phone_sdta}    5s
     Element Should Contain    ${phone_sdta}    Số điện thoại
