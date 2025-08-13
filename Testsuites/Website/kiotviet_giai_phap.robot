@@ -6,23 +6,19 @@ Library           RequestsLibrary
 Library           SeleniumLibrary
 Library           Collections
 Library           OperatingSystem
-Resource          ../../Core/Website/Website_API/api_access.robot
 Resource          ../../Config/EnvWebsite/envi.robot
-Resource          ../../Core/Share/list_dictionary.robot
-Resource          ../../Core/Website/Website_UI/Dang_ky/dangky_action.robot
 Library           DateTime
 Library           String
-Resource          ../../Core/Share/report.robot
 
 *** Test Cases ***
 Check luồng User Story đi đến menu thời trang từ menubar giải pháp
-    [Tags]    dev    stg    live    kiotviet    kiotviet_01
+    [Tags]    dev    stg    live    kiotviet    giai_phap_01
     Hover vào menu Giả pháp, check hiển thị menubar Giải pháp
     Click menu thời trang
     Kiểm tra website chuyển đến trang giới thiệu phần mềm bán hàng thời trang
 
 Check luồng User Story vào các menu item của phần Giải pháp tiện ích
-    [Tags]    dev    stg    live    kiotviet    kiotviet_02
+    [Tags]    dev    stg    live    kiotviet    giai_phap_02
     Hover vào menu Giả pháp, check hiển thị menubar Giải pháp
     Click menu đồng bộ sàn TMDT
     Kiểm tra link đến trang giải pháp bán hàng trên sàn TMĐT + kiểm tra trang hoạt động bình thường
