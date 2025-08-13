@@ -27,7 +27,9 @@ Before test giao dien
 
 Before test giao dien kiotviet
     ${chrome options}=    Evaluate    sys.modules['selenium.webdriver'].ChromeOptions()    sys
+    Call Method    ${chrome options}    add_argument    --headless
     Call Method    ${chrome options}    add_argument    --window-size\=1920,1080
+    Call Method    ${chrome options}    add_argument    --start-maximized
     open browser    ${WEBSITE_URL}    Chrome    options=${chrome options}
     sleep    2s
 

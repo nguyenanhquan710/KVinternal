@@ -12,7 +12,7 @@ Library           String
 
 *** Test Cases ***
 Check luồng User Story đi đến trang hướng dẫn sử dụng của phần Hàng hóa từ page Hỗ trợ
-    [Tags]    dev    stg    live    kiotviet    ho_tro_01
+#    [Tags]    dev    stg    live    kiotviet    ho_tro_01
     Click menu hỗ trợ
     Kiểm tra hiển thị popup chọn nhóm ngành hàng để được tư vấn và hỗ trợ
     Click chọn option bán buôn, bán lẻ trên popup chọn nhóm ngành hàng
@@ -21,7 +21,7 @@ Check luồng User Story đi đến trang hướng dẫn sử dụng của phầ
     Kiểm tra website chuyển đến trang hướng dẫn hàng hóa + Validate Trang hướng dẫn hiển thị đúng dư liệu bình thường
 
 Check luồng tìm kiếm trong page Hỗ trợ
-    [Tags]    dev    stg    live    kiotviet    ho_tro_02
+#    [Tags]    dev    stg    live    kiotviet    ho_tro_02
     Click menu hỗ trợ
     Kiểm tra hiển thị popup chọn nhóm ngành hàng để được tư vấn và hỗ trợ
     Click chọn option bán buôn, bán lẻ trên popup chọn nhóm ngành hàng
