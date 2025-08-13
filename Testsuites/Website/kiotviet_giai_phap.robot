@@ -1,6 +1,6 @@
 *** Settings ***
 Suite Setup       Init test environment    ${env}
-Test Setup        Before test giao dien
+Test Setup        Before test giao dien kiotviet
 Suite Teardown    Close all browsers
 Library           RequestsLibrary
 Library           SeleniumLibrary
