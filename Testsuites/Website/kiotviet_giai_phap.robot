@@ -18,7 +18,7 @@ Check luồng User Story đi đến menu thời trang từ menubar giải pháp
     Kiểm tra website chuyển đến trang giới thiệu phần mềm bán hàng thời trang
 
 Check luồng User Story vào các menu item của phần Giải pháp tiện ích
-#    [Tags]    dev    stg    live    kiotviet    giai_phap_02
+    [Tags]    dev    stg    live    kiotviet    giai_phap_02
     Hover vào menu Giả pháp, check hiển thị menubar Giải pháp
     Click menu đồng bộ sàn TMDT
     Kiểm tra link đến trang giải pháp bán hàng trên sàn TMĐT + kiểm tra trang hoạt động bình thường
