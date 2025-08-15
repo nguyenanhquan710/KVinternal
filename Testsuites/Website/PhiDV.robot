@@ -15,24 +15,20 @@ Resource          ../../Core/Website/Website_UI/Phi DV/phidichvu_data.robot
 Resource          ../../Core/Website/Website_UI/Phi DV/phidichvu_page.robot
 
 *** Test Cases ***    category_name               goihotro_des_detail                        package_price    goihotro_package_des                               goicn_package_price    goicn_des_detail                        goicaocap_package_price    goicaocap_des_detail                        goicaocap_feture_detail
-Thoitrang             [Tags]                      golive                                     Website          STG
+Thoitrang             [Tags]                      stg                                        live             smoke                                              system
                       [Template]                  Validate trang phi dich vu
-                      Thời trang                  ${des_detail_goihotro_thoitrang}           200000           ${des_feature_detail_goihotro_thoitrang}           290000                 ${des_detail_goicn_thoitrang}           490000                     ${des_detail_goicaocap_thoitrang}           ${des_feature_detail_goicaocap_retail}
+                      Thời trang                  ${des_detail_goihotro_thoitrang}           250000           ${des_feature_detail_goihotro_thoitrang}           310000                 ${des_detail_goicn_thoitrang}           490000                     ${des_detail_goicaocap_thoitrang}           ${des_feature_detail_goicaocap_retail}
 
-DienthoaiDienmay      [Tags]                      golive                                     website          STG
-                      [Template]                  Validate trang phi dich vu
+DienthoaiDienmay      [Template]                  Validate trang phi dich vu
                       Điện thoại & Điện máy       ${des_detail_goihotro_dienthoaidienmay}    200000           ${des_feature_detail_goihotro_dienthoaidienmay}    290000                 ${des_detail_goicn_dienthoaidienmay}    490000                     ${des_detail_goicaocap_dienthoaidienmay}    ${des_feature_detail_goicaocap_retail}
 
-Nhahang               [Tags]                      golive                                     Website          STG
-                      [Template]                  Validate trang phi dich vu
+Nhahang               [Template]                  Validate trang phi dich vu
                       Nhà hàng                    ${des_detail_goihotro_nhahang}             200000           ${des_feature_detail_goihotro_nhahang}             290000                 ${des_detail_goicn_nhahang}             420000                     ${des_detail_goicaocap_nhahang}             ${des_feature_detail_goicaocap_fnb}
 
-BeatyspaMassage       [Tags]                      golive                                     Website          STG
-                      [Template]                  Validate trang phi dich vu
+BeatyspaMassage       [Template]                  Validate trang phi dich vu
                       Beauty Spa & Massage        ${des_detail_goihotro_beautyspa}           200000           ${des_feature_detail_goihotro_beautyspa}           290000                 ${des_detail_goicn_beautyspa}           490000                     ${des_detail_goicaocap_beautyspa}           ${des_feature_detail_goicaocap_salon}
 
 HomestayVillaResort
-                      [Tags]                      golive                                     Website          STG
                       [Template]                  Validate trang phi dich vu
                       Homestay & Villa, Resort    ${des_detail_goihotro_homestayvilla}       200000           ${des_feature_detail_goihotro_homestayvilla}       290000                 ${des_detail_goicn_homestayvilla}       490000                     ${des_detail_goicaocap_homestayvilla}       ${des_feature_detail_goicaocap_hotel}
 

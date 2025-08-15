@@ -12,7 +12,7 @@ Check seo
     Check point seo
 
 Checkpointseo
-    [Tags]    Website    Golive
+    [Tags]    live    system
     [Template]    check seo point
     www.kiotviet.vn    50    80
 

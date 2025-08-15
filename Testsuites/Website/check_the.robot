@@ -8,7 +8,7 @@ Resource          ../../Config/EnvWebsite/envi.robot
 
 *** Test Cases ***
 Check the
-    [Tags]    Website    STG    Golive
+    [Tags]    live    smoke    stg    system
     # Open Browser    ${url}    chrome
     # Maximize Browser Window
     Page Should Contain element    //meta[@name="facebook-domain-verification"]
@@ -39,6 +39,7 @@ Check the
     Wait Until Page Contains Element    //script[@src="https://wchat.freshchat.com/js/widget.js"]
     Page Should Contain Element    //script[@src="https://wchat.freshchat.com/js/widget.js"]
     Sleep    1s
+    click element    //*[@class='quantity-user' and contains(text(),'300.000')]
     Wait Until Page Contains Element    //script[@src="https://s.eclick.vn/delivery/retargeting.js"]
     Page Should Contain Element    //script[@src="https://s.eclick.vn/delivery/retargeting.js"]
     Wait Until Page Contains Element    //script[@src="https://static.hotjar.com/c/hotjar-563959.js?sv=5"]

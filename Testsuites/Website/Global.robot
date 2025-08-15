@@ -10,7 +10,7 @@ Resource          ../../Core/Website/Website_UI/GlobalPage/global_action.robot
 
 *** Test Cases ***
 Kiem_tra_diem_cham
-    [Tags]    Golive
+    [Tags]    smoke    system    live
     [Template]    kiem tra diem cham den page global
     ${GLOBAL_URL}
 
