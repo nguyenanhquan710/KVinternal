@@ -1,6 +1,6 @@
 *** Settings ***
 Suite Setup       Init test environment    ${env}
-Test Setup        Before test giao dien    # Suite Setup    Init test environment    live
+Test Setup        Before test giao dien kiotviet    # Suite Setup    Init test environment    live
 Test Teardown     After test giao dien
 Library           RequestsLibrary
 Library           SeleniumLibrary

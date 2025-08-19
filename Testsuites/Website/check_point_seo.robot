@@ -43,8 +43,12 @@ Check point seo
 
 Check seo point
     [Arguments]    ${url_kt}    ${mobile_point}    ${desktop_point}
-    Open browser    ${url}    chrome
-    Maximize browser window
+    ${chrome options}=    Evaluate    sys.modules['selenium.webdriver'].ChromeOptions()    sys
+    Call Method    ${chrome options}    add_argument    --headless
+    Call Method    ${chrome options}    add_argument    --window-size\=1920,1080
+    Call Method    ${chrome options}    add_argument    --start-maximized
+    Open browser    ${url}    chrome    options=${chrome options}
+#    Maximize browser window
     input Text    ${nhap_url}    ${url_kt}
     click button    ${Phan_tich}
     Sleep    1min

@@ -1,7 +1,7 @@
 *** Settings ***
 Suite Setup       Init test environment    ${env}
 Suite Teardown    After test giao dien
-Test Setup        Before test giao dien
+Test Setup        Before test giao dien kiotviet
 Library           SeleniumLibrary
 Library           String
 Resource          ../../Config/EnvWebsite/envi.robot
